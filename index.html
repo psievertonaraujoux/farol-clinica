@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Farol — Everton Araújo • Psicólogo Clínico</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#132B4F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Farol" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Crect width='120' height='100' rx='22' fill='%23ffffff'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='5.2'%3E%3Cpath stroke='%23132B4F' d='M32 61c-12 0-20-8-20-19 0-9 6-16 14-18 2-9 10-15 20-15 5 0 9 1 13 4 4-4 10-6 17-6 13 0 23 8 26 20 8 3 13 11 13 20 0 11-7 20-18 22-3 8-10 13-19 14l-11 9 1-11c-5 0-9-1-13-3-10 3-20-2-23-11-1-2-1-4 0-6z'/%3E%3Cpath stroke='%23132B4F' d='M25 46c4-8 14-9 19-2 3 4 1 10-4 12M36 28c6-5 15-4 19 2 4-5 12-6 18-2M42 63c4-7 13-9 20-5'/%3E%3Cpath stroke='%23801643' d='M71 71V41c0-9 7-16 15-16s15 7 15 16v30c-9 3-21 3-30 0z'/%3E%3Ccircle cx='93' cy='52' r='3.5' stroke='%23801643'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Fonts & Libraries -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#132B4F',
+              dark: '#0D1F3A',
+              soft: '#EEF2F7',
+              mid: '#234375'
+            },
+            wine: {
+              DEFAULT: '#801643',
+              dark: '#631033',
+              soft: '#F9EFF3',
+              mid: '#A32158'
+            },
+            canvas: '#F7F8FA',
+            line: '#E5E9F0',
+            ink: '#142136',
+            muted: '#5B6B82',
+            ok: '#1E7A56',
+            warn: '#B86E00',
+            danger: '#B42318'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F7F8FA;
+      color: #142136;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #E5E9F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #801643;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(128, 22, 67, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Breathing 4-4-6 animation */
+    .breath-circle {
+      transition: transform 1.2s ease-in-out, background-color 1.2s ease-in-out, border-color 1.2s ease-in-out;
+    }
+    .breath-inhale {
+      transform: scale(1.34);
+      background-color: #F9EFF3;
+      border-color: #801643 !important;
+    }
+    .breath-hold {
+      transform: scale(1.34);
+      background-color: #EEF2F7;
+      border-color: #132B4F !important;
+    }
+    .breath-exhale {
+      transform: scale(0.92);
+      background-color: #FFFFFF;
+      border-color: #CBD5E1 !important;
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #142136 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- MAIN APPLICATION ROOT -->
+  <div id="app-root" class="no-print flex-1 flex flex-col">
+    <div class="flex-1 flex flex-col items-center justify-center py-20 text-muted">
+      <div class="w-10 h-10 border-4 border-navy-soft border-t-navy rounded-full animate-spin mb-3"></div>
+      <p class="text-sm font-medium">Carregando Farol...</p>
+    </div>
+  </div>
+
+  <!-- PRINT / PDF DEDICATED CONTAINER (visible only on print) -->
+  <div id="print-area" class="hidden bg-white p-6"></div>
+
+  <!-- MODAL: NOVO PACIENTE -->
+  <div id="modal-new-patient" class="no-print hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-line w-full max-w-lg p-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-ink">Cadastrar Novo Paciente</h3>
+          <p class="text-xs text-muted">Dados clínicos ficam isolados do acesso do paciente (LGPD).</p>
+        </div>
+        <button onclick="closeModal('modal-new-patient')" class="p-1.5 rounded-xl text-muted hover:bg-navy-soft">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleCreatePatient(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Nome Completo (privado)</label>
+            <input id="np-fullname" type="text" required placeholder="Ex.: Ana Maria Souza" oninput="suggestCodeFromName()" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Apelido / Iniciais no App</label>
+            <input id="np-display" type="text" required placeholder="Ex.: A.M." class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-navy" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Código de Acesso</label>
+            <input id="np-code" type="text" required maxlength="10" placeholder="AM01" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm uppercase font-bold tracking-wider focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">PIN (4 dígitos)</label>
+            <input id="np-pin" type="text" required pattern="[0-9]{4}" maxlength="4" placeholder="1234" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm font-bold tracking-widest focus:outline-none focus:border-navy" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">WhatsApp (com DDD)</label>
+            <input id="np-phone" type="text" placeholder="95999990000" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Contato de Emergência</label>
+            <input id="np-emergency" type="text" placeholder="Nome / Telefone" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-navy" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Modalidade</label>
+            <select id="np-modality" class="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-white">
+              <option value="Presencial">Presencial</option>
+              <option value="Online">Online</option>
+              <option value="Híbrido">Híbrido</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Formato</label>
+            <select id="np-plantype" onchange="toggleNewPatientPkgFields()" class="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-white">
+              <option value="Avulso">Avulso</option>
+              <option value="Pacote Mensal">Pacote Mensal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Valor (R$)</label>
+            <input id="np-value" type="number" step="0.01" value="160" required class="w-full px-3 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-navy" />
+          </div>
+        </div>
+
+        <div id="np-pkg-wrap" class="hidden">
+          <label class="block text-xs font-semibold text-ink mb-1">Total de Sessões no Pacote</label>
+          <input id="np-pkgtotal" type="number" min="2" max="12" value="4" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-2">Módulos Iniciais no Farol</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-line text-xs font-medium cursor-pointer">
+              <input id="np-mod-rpd" type="checkbox" checked class="accent-[#801643] w-4 h-4 rounded" /> RPD Guiado
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-line text-xs font-medium cursor-pointer">
+              <input id="np-mod-sleep" type="checkbox" checked class="accent-[#801643] w-4 h-4 rounded" /> Diário de Sono
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-line text-xs font-medium cursor-pointer">
+              <input id="np-mod-coping" type="checkbox" checked class="accent-[#801643] w-4 h-4 rounded" /> Enfrentamento
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-line text-xs font-medium cursor-pointer">
+              <input id="np-mod-plan" type="checkbox" checked class="accent-[#801643] w-4 h-4 rounded" /> Plano de Ação
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-line">
+          <button type="button" onclick="closeModal('modal-new-patient')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-navy-soft">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy hover:bg-navy-dark text-white shadow-sm">Cadastrar Paciente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO LANÇAMENTO FINANCEIRO -->
+  <div id="modal-new-payment" class="no-print hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-line w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-ink">Novo Lançamento Financeiro</h3>
+        <button onclick="closeModal('modal-new-payment')" class="p-1.5 rounded-xl text-muted hover:bg-navy-soft">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAddPayment(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-1">Paciente</label>
+          <select id="pay-patient" required class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-1">Descrição</label>
+          <input id="pay-desc" type="text" required placeholder="Ex.: Pacote 4 sessões (Dez/2026) ou Sessão Avulsa" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Valor (R$)</label>
+            <input id="pay-amount" type="number" step="0.01" required value="160" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Data</label>
+            <input id="pay-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Forma</label>
+            <select id="pay-method" class="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-white">
+              <option value="Pix">Pix</option>
+              <option value="Débito">Débito</option>
+              <option value="Crédito">Crédito</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Status</label>
+            <select id="pay-status" class="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-white">
+              <option value="Pago">Pago</option>
+              <option value="Pendente">Pendente</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-medium text-ink pt-1 cursor-pointer">
+          <input id="pay-receita" type="checkbox" class="accent-[#1E7A56] w-4 h-4 rounded" /> Recibo já lançado no Receita Saúde
+        </label>
+        <div class="flex justify-end gap-2 pt-3 border-t border-line">
+          <button type="button" onclick="closeModal('modal-new-payment')" class="px-4 py-2 rounded-xl text-sm text-muted hover:bg-navy-soft">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-navy hover:bg-navy-dark text-white">Salvar Lançamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAÇÃO GENÉRICA (SEM NATIVE CONFIRM) -->
+  <div id="modal-confirm" class="no-print hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-line w-full max-w-sm p-6">
+      <h3 id="confirm-title" class="text-base font-bold text-ink mb-2">Confirmar ação</h3>
+      <p id="confirm-message" class="text-sm text-muted mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl text-sm font-medium text-muted hover:bg-navy-soft">Cancelar</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-danger text-white hover:opacity-90">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MAIN MODULE SCRIPT (FIREBASE v10.12.2 + APP LOGIC) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. EXACT FIREBASE CONFIG (farol-2ae54)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDEZ0Tq4YOib_xSWorjntoeaBwAItDNIl0",
+      authDomain: "farol-2ae54.firebaseapp.com",
+      projectId: "farol-2ae54",
+      storageBucket: "farol-2ae54.firebasestorage.app",
+      messagingSenderId: "1055752856378",
+      appId: "1:1055752856378:web:20df5d70ff139ab9dbe603",
+      measurementId: "G-FEWF25XPK8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // =========================================================================
+    // 2. BRANDING, SVG LOGO & CLINICAL CONSTANTS
+    // =========================================================================
+    const PROF = {
+      name: 'Everton Araújo da Silva',
+      shortName: 'Everton Araújo',
+      crp: 'CRP 20/10822',
+      city: 'Boa Vista - RR',
+      initialFee: 150,
+      singleFee: 160
+    };
+
+    function getLogoSvg(sizeClass = 'w-10 h-10') {
+      return `
+        <svg viewBox="0 0 120 100" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Farol">
+          <g stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+            <!-- Brain silhouette + stem notch in Deep Navy -->
+            <path stroke="#132B4F" d="M32 61c-12 0-20-8-20-19 0-9 6-16 14-18 2-9 10-15 20-15 5 0 9 1 13 4 4-4 10-6 17-6 13 0 23 8 26 20 8 3 13 11 13 20 0 11-7 20-18 22-3 8-10 13-19 14l-11 9 1-11c-5 0-9-1-13-3-10 3-20-2-23-11-1-2-1-4 0-6z"/>
+            <!-- Organic inner cerebral sulci swirls -->
+            <path stroke="#132B4F" d="M25 46c4-8 14-9 19-2 3 4 1 10-4 12M36 28c6-5 15-4 19 2 4-5 12-6 18-2M42 63c4-7 13-9 20-5"/>
+            <!-- Arched door + circular doorknob in Burgundy Wine -->
+            <path stroke="#801643" d="M71 71V41c0-9 7-16 15-16s15 7 15 16v30c-9 3-21 3-30 0z"/>
+            <circle cx="93" cy="52" r="3.4" stroke="#801643"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    const EMOTIONS_LIST = ['Ansiedade', 'Tristeza', 'Raiva', 'Culpa', 'Medo', 'Frustração'];
+    const DISTORTIONS_LIST = ['Catastrofização', 'Leitura Mental', 'Tudo ou Nada', 'Generalização', 'Filtro Mental', 'Personalização'];
+    const SLEEP_TIPS = [
+      { title: 'Horário fixo para acordar', desc: 'Levantar no mesmo horário todos os dias ancora o relógio biológico, mesmo após uma noite mais curta.' },
+      { title: 'Regra dos 20 minutos', desc: 'Se ficar acordado na cama por mais de 20 minutos, levante, faça algo calmo com pouca luz e volte apenas com sono.' },
+      { title: 'Desaceleração de telas', desc: 'Reduza telas e notificações 45 a 60 minutos antes de deitar para favorecer a liberação natural de melatonina.' },
+      { title: 'Ambiente e estimulantes', desc: 'Evite cafeína nas 6h anteriores ao sono e mantenha o quarto escuro, silencioso e confortável.' }
+    ];
+
+    const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Área do paciente (dados não-identificáveis por código)
+    match /patients/{code} {
+      allow get, update: if true;
+      allow list, create, delete: if request.auth != null;
+    }
+    // Prontuário clínico e financeiro (exclusivo psicólogo autenticado)
+    match /clinical/{code} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}`;
+
+    // =========================================================================
+    // 3. DEMO DATA (ISOLATED LOCAL MODE FOR IMMEDIATE PREVIEW)
+    // =========================================================================
+    function createDemoStore() {
+      const today = new Date();
+      const isoDaysAgo = (d) => new Date(today.getTime() - d * 86400000).toISOString();
+      const dateOffset = (d) => {
+        const dt = new Date(today.getTime() + d * 86400000);
+        return dt.toISOString().split('T')[0];
+      };
+
+      return {
+        patients: {
+          AM01: {
+            code: 'AM01',
+            pin: '1234',
+            displayName: 'A.M.',
+            modules: { rpd: true, sleep: true, coping: true, plan: true },
+            updatedAt: isoDaysAgo(0),
+            rpds: [
+              {
+                id: 'rpd1',
+                date: isoDaysAgo(1),
+                situation: 'Recebi mensagem da coordenação pedindo uma conversa amanhã cedo sem informar o assunto.',
+                emotions: { Ansiedade: 85, Medo: 70 },
+                thought: 'Com certeza fiz algo errado no relatório e vou levar uma advertência.',
+                belief: 80,
+                evidence: 'Meus últimos feedbacks foram positivos; semana passada também houve conversa rápida só para alinhar escala.',
+                friendAdvice: 'Não tirar conclusões antes de ouvir. Uma reunião curta costuma ser rotina.',
+                distortions: ['Catastrofização', 'Leitura Mental'],
+                alternative: 'Não tenho fatos para concluir que é algo negativo. Posso ir tranquilo e ouvir primeiro.',
+                reEmotions: { Ansiedade: 35, Medo: 25 }
+              },
+              {
+                id: 'rpd2',
+                date: isoDaysAgo(3),
+                situation: 'Demorei para pegar no sono e olhei o relógio às 01h20.',
+                emotions: { Ansiedade: 75, Frustração: 65 },
+                thought: 'Se eu não dormir agora, meu dia amanhã vai ser completamente arruinado.',
+                belief: 85,
+                evidence: 'Já tive outras noites curtas e consegui cumprir minhas tarefas essenciais mesmo cansado.',
+                friendAdvice: 'Olhar o relógio aumenta o alerta. Levantar um pouco e respirar ajuda mais.',
+                distortions: ['Catastrofização', 'Tudo ou Nada'],
+                alternative: 'Mesmo dormindo menos hoje, consigo atravessar o dia de amanhã em um ritmo mais leve.',
+                reEmotions: { Ansiedade: 30, Frustração: 25 }
+              }
+            ],
+            sleepLogs: [
+              { id: 'sl1', date: isoDaysAgo(4), bedTime: '00:30', wakeTime: '06:30', duration: 6.0, awakenings: 2, quality: 2, note: 'Mente acelerada.' },
+              { id: 'sl2', date: isoDaysAgo(3), bedTime: '23:50', wakeTime: '06:40', duration: 6.8, awakenings: 1, quality: 3, note: 'Acordei uma vez.' },
+              { id: 'sl3', date: isoDaysAgo(2), bedTime: '23:30', wakeTime: '06:45', duration: 7.3, awakenings: 0, quality: 4, note: 'Sem celular 45min antes.' },
+              { id: 'sl4', date: isoDaysAgo(1), bedTime: '23:15', wakeTime: '06:45', duration: 7.5, awakenings: 0, quality: 5, note: 'Respiração 4-4-6 ajudou.' }
+            ],
+            copingCards: [
+              { id: 'cc1', title: 'Pensamento não é fato', content: 'Sentir ansiedade intensa não significa que o pior vai acontecer. É apenas um alarme sensível. Posso respirar e checar as evidências.', author: 'therapist' },
+              { id: 'cc2', title: 'Pausa antes de responder', content: 'Quando sentir o peito apertar no trabalho, não preciso resolver tudo em 1 minuto. Bebo água e faço 3 ciclos de 4-4-6.', author: 'therapist' }
+            ],
+            actionPlan: [
+              { id: 'ap1', title: 'Deixar o celular longe da cama 45min antes de dormir (3 noites)', done: true },
+              { id: 'ap2', title: 'Preencher ao menos 2 RPDs quando ansiedade passar de 60%', done: true },
+              { id: 'ap3', title: 'Caminhada leve de 15 min sem fone de ouvido (atenção plena)', done: false }
+            ]
+          },
+          RS02: {
+            code: 'RS02',
+            pin: '5678',
+            displayName: 'R.S.',
+            modules: { rpd: true, sleep: false, coping: true, plan: true },
+            updatedAt: isoDaysAgo(1),
+            rpds: [
+              {
+                id: 'rpd3',
+                date: isoDaysAgo(2),
+                situation: 'Demorei dois dias para responder a mensagem de um amigo próximo.',
+                emotions: { Culpa: 80, Tristeza: 55 },
+                thought: 'Sou um péssimo amigo, ele vai achar que não me importo.',
+                belief: 75,
+                evidence: 'Minha semana foi corrida e ele também já demorou para responder sem nenhum problema.',
+                friendAdvice: 'Mande uma mensagem sincera explicando a correria. Amizades reais entendem.',
+                distortions: ['Personalização', 'Tudo ou Nada'],
+                alternative: 'Demorar para responder em uma semana cheia não me define como um mau amigo.',
+                reEmotions: { Culpa: 30, Tristeza: 20 }
+              }
+            ],
+            sleepLogs: [],
+            copingCards: [
+              { id: 'cc3', title: 'Gentileza comigo mesmo', content: 'Eu não falaria com um amigo querido da forma dura como às vezes falo comigo. Progresso vale mais que perfeição.', author: 'therapist' }
+            ],
+            actionPlan: [
+              { id: 'ap4', title: 'Aceitar um convite social curto nesta semana sem exigir performance', done: false }
+            ]
+          }
+        },
+        clinical: {
+          AM01: {
+            code: 'AM01',
+            fullName: 'Ana Maria Souza (Demo)',
+            phone: '95991234567',
+            emergencyContact: 'Carlos Souza (irmão) - (95) 99111-2233',
+            modality: 'Presencial',
+            contractSigned: true,
+            planType: 'Pacote Mensal',
+            sessionValue: 560,
+            packageTotal: 4,
+            packageUsed: 3,
+            paymentStatus: 'Pago',
+            nextSessionDate: dateOffset(1),
+            nextSessionTime: '15:00',
+            anamnesis: {
+              chiefComplaint: 'Ansiedade antecipatória no ambiente de trabalho e dificuldade de iniciar o sono.',
+              cbtHypotheses: 'Crença intermediária de hiper-responsabilidade ("Se eu falhar minimamente, serei rejeitada").',
+              goals: 'Reduzir catastrofização via RPD, estabilizar latência do sono (< 20min) e treinar limites.',
+              summary: 'Boa aliança terapêutica e alta adesão às tarefas entre sessões.'
+            },
+            privateNotes: 'Avaliar na próxima sessão a redução de checagens de e-mail fora do expediente.',
+            evolutions: [
+              {
+                id: 'ev1',
+                date: isoDaysAgo(6),
+                relato: 'Relatou semana de maior tranquilidade após aplicar a regra de desligar telas 45min antes de dormir.',
+                observacao: 'Apresentou humor eutímico, discurso organizado e redução visível de tensão motora.',
+                intervencao: 'Revisão colaborativa dos RPDs da semana; psicoeducação sobre distorção de leitura mental e treino de respiração 4-4-6.',
+                proximosPassos: 'Retomar o RPD do e-mail da coordenação e iniciar experimento comportamental de limites no trabalho.'
+              }
+            ],
+            payments: [
+              { id: 'pm1', date: dateOffset(-18), description: 'Pacote Mensal (4 sessões)', amount: 560, method: 'Pix', status: 'Pago', receitaSaude: true }
+            ]
+          },
+          RS02: {
+            code: 'RS02',
+            fullName: 'Rafael Silva (Demo)',
+            phone: '95992345678',
+            emergencyContact: 'Mariana Silva (mãe) - (95) 99222-3344',
+            modality: 'Online',
+            contractSigned: true,
+            planType: 'Avulso',
+            sessionValue: 160,
+            packageTotal: 1,
+            packageUsed: 0,
+            paymentStatus: 'Pendente',
+            nextSessionDate: dateOffset(2),
+            nextSessionTime: '18:00',
+            anamnesis: {
+              chiefComplaint: 'Autocrítica elevada, procrastinação social e sentimentos frequentes de culpa.',
+              cbtHypotheses: 'Padrão de pensamento tudo-ou-nada associado a esquiva de situações avaliativas.',
+              goals: 'Ativação comportamental gradual e flexibilização de regras rígidas.',
+              summary: 'Engajamento crescente com cartões de enfrentamento.'
+            },
+            privateNotes: 'Propor migração para pacote mensal de 4 sessões na próxima semana.',
+            evolutions: [
+              {
+                id: 'ev2',
+                date: isoDaysAgo(5),
+                relato: 'Trouxe incômodo por adiar respostas a amigos próximos, com forte sensação de culpa.',
+                observacao: 'Afeto discretamente rebaixado no início, com melhora após reestruturação em sessão.',
+                intervencao: 'Seta descendente breve e construção do cartão de enfrentamento sobre autocompaixão.',
+                proximosPassos: 'Checar realização do convite social combinado no Plano de Ação.'
+              }
+            ],
+            payments: [
+              { id: 'pm2', date: dateOffset(-5), description: 'Sessão Avulsa', amount: 160, method: 'Pix', status: 'Pendente', receitaSaude: false }
+            ]
+          }
+        }
+      };
+    }
+
+    // =========================================================================
+    // 4. GLOBAL STATE
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const lockedCode = (urlParams.get('p') || '').trim().toUpperCase();
+
+    const state = {
+      route: 'login-patient', // 'login-patient' | 'login-therapist' | 'patient' | 'therapist'
+      lockedCode,
+      demoMode: false,
+      demoStore: createDemoStore(),
+      firebaseUser: null,
+      permissionError: false,
+
+      // Loaded data
+      patientsMap: {}, // code -> patient doc
+      clinicalMap: {}, // code -> clinical doc
+
+      // Patient session
+      activePatientCode: null,
+      patientTab: 'home', // 'home' | 'rpd' | 'sleep' | 'coping' | 'plan'
+      expandedRpdId: null,
+      sleepTipsOpen: false,
+      showAddPatientCard: false,
+
+      // Psychologist session
+      psyNav: 'dashboard', // 'dashboard' | 'patients' | 'finance' | 'settings'
+      selectedCode: null,
+      psyPatientTab: 'farol', // 'farol' | 'evolutions' | 'anamnesis' | 'package' | 'whatsapp' | 'pdf'
+      searchQuery: '',
+      patientFilter: 'all', // 'all' | 'package' | 'single' | 'pending'
+      financeFilter: 'all', // 'all' | 'Pago' | 'Pendente' | 'receita'
+
+      // PDF builder options
+      pdfOpts: {
+        rpds: true,
+        sleep: true,
+        plan: true,
+        evolutions: false,
+        privateNotes: false
+      },
+
+      // RPD 5-step wizard
+      rpdWizard: {
+        active: false, step: 1, situation: '', emotions: {},
+        thought: '', belief: 70, evidence: '', friendAdvice: '',
+        distortions: [], alternative: '', reEmotions: {}
+      },
+
+      // Breathing 4-4-6
+      breathing: {
+        running: false, phase: 'Pronto para começar', secondsLeft: 0, cssClass: '', timerId: null
+      }
+    };
+
+    // =========================================================================
+    // 5. UTILITIES
+    // =========================================================================
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function fmtMoney(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function fmtDateTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' +
+             d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function fmtDateOnly(str) {
+      if (!str) return '—';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+        const [y, m, d] = str.split('-');
+        return `${d}/${m}/${y}`;
+      }
+      const dt = new Date(str);
+      if (isNaN(dt)) return str;
+      return dt.toLocaleDateString('pt-BR');
+    }
+
+    function calcSleepHours(bed, wake) {
+      if (!bed || !wake) return 0;
+      const [bh, bm] = bed.split(':').map(Number);
+      const [wh, wm] = wake.split(':').map(Number);
+      let s = bh * 60 + bm;
+      let e = wh * 60 + wm;
+      if (e <= s) e += 1440;
+      return Number(((e - s) / 60).toFixed(1));
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'bg-danger' : (type === 'warn' ? 'bg-warn' : 'bg-navy');
+      el.className = `${color} text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg transition-all duration-300 opacity-0 translate-y-2`;
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function copyText(text, successMsg = 'Copiado!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch {
+        showToast('Não foi possível copiar.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openWhatsApp(phone, text) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      const prefix = digits.startsWith('55') ? digits : (digits ? '55' + digits : '');
+      const url = `https://wa.me/${prefix}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    function askConfirm(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const btn = document.getElementById('confirm-ok-btn');
+      btn.onclick = () => {
+        closeModal('modal-confirm');
+        onConfirm();
+      };
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function refreshIcons() {
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. DATA LAYER (LIVE FIRESTORE vs DEMO STORE)
+    // =========================================================================
+    async function loadAllForPsychologist() {
+      if (state.demoMode) {
+        state.patientsMap = state.demoStore.patients;
+        state.clinicalMap = state.demoStore.clinical;
+        state.permissionError = false;
+        renderApp();
+        return;
+      }
+      try {
+        const [pSnap, cSnap] = await Promise.all([
+          getDocs(collection(db, 'patients')),
+          getDocs(collection(db, 'clinical'))
+        ]);
+        const pMap = {};
+        const cMap = {};
+        pSnap.forEach(d => { pMap[d.id] = { code: d.id, ...d.data() }; });
+        cSnap.forEach(d => { cMap[d.id] = { code: d.id, ...d.data() }; });
+        state.patientsMap = pMap;
+        state.clinicalMap = cMap;
+        state.permissionError = false;
+      } catch (err) {
+        console.error('Firestore load error:', err);
+        if (err.code === 'permission-denied') {
+          state.permissionError = true;
+        } else {
+          showToast('Erro ao carregar dados do Firebase.', 'error');
+        }
+      }
+      renderApp();
+    }
+
+    async function savePatientDoc(code, data) {
+      const payload = { ...data, code, updatedAt: new Date().toISOString() };
+      if (state.demoMode) {
+        state.demoStore.patients[code] = payload;
+        state.patientsMap[code] = payload;
+        renderApp();
+        return true;
+      }
+      try {
+        await setDoc(doc(db, 'patients', code), payload, { merge: true });
+        state.patientsMap[code] = payload;
+        renderApp();
+        return true;
+      } catch (err) {
+        console.error('Save patient error:', err);
+        if (err.code === 'permission-denied') {
+          state.permissionError = true;
+          showToast('Permissão negada no Firestore. Publique as regras de segurança.', 'error');
+        } else {
+          showToast('Erro ao salvar no Firebase.', 'error');
+        }
+        renderApp();
+        return false;
+      }
+    }
+
+    async function saveClinicalDoc(code, data) {
+      const payload = { ...data, code };
+      if (state.demoMode) {
+        state.demoStore.clinical[code] = payload;
+        state.clinicalMap[code] = payload;
+        renderApp();
+        return true;
+      }
+      try {
+        await setDoc(doc(db, 'clinical', code), payload, { merge: true });
+        state.clinicalMap[code] = payload;
+        renderApp();
+        return true;
+      } catch (err) {
+        console.error('Save clinical error:', err);
+        if (err.code === 'permission-denied') {
+          state.permissionError = true;
+          showToast('Permissão negada no Firestore. Publique as regras de segurança.', 'error');
+        } else {
+          showToast('Erro ao salvar dados clínicos.', 'error');
+        }
+        renderApp();
+        return false;
+      }
+    }
+
+    async function removePatientCompletely(code) {
+      if (state.demoMode) {
+        delete state.demoStore.patients[code];
+        delete state.demoStore.clinical[code];
+        delete state.patientsMap[code];
+        delete state.clinicalMap[code];
+        return true;
+      }
+      try {
+        await Promise.all([
+          deleteDoc(doc(db, 'patients', code)),
+          deleteDoc(doc(db, 'clinical', code))
+        ]);
+        delete state.patientsMap[code];
+        delete state.clinicalMap[code];
+        return true;
+      } catch (err) {
+        console.error('Delete patient error:', err);
+        showToast('Erro ao excluir paciente.', 'error');
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 7. AUTHENTICATION & ACCESS ISOLATION
+    // =========================================================================
+    onAuthStateChanged(auth, async (user) => {
+      state.firebaseUser = user;
+      // Only auto-enter therapist panel if NOT on a locked patient URL (?p=CODIGO)
+      if (user && !state.lockedCode && !state.demoMode && state.route !== 'patient') {
+        state.route = 'therapist';
+        await loadAllForPsychologist();
+      } else {
+        renderApp();
+      }
+    });
+
+    window.handlePatientLogin = async function(e) {
+      e.preventDefault();
+      const code = state.lockedCode || (document.getElementById('p-login-code')?.value || '').trim().toUpperCase();
+      const pin = (document.getElementById('p-login-pin')?.value || '').trim();
+      if (!code || !pin) return;
+
+      // Check Demo Store first if Demo Mode is active
+      if (state.demoMode && state.demoStore.patients[code]) {
+        const p = state.demoStore.patients[code];
+        if (String(p.pin) !== pin) {
+          showToast('Código ou PIN incorretos.', 'error');
+          return;
+        }
+        state.patientsMap[code] = p;
+        state.activePatientCode = code;
+        state.patientTab = 'home';
+        state.rpdWizard.active = false;
+        state.route = 'patient';
+        renderApp();
+        return;
+      }
+
+      // Live Firebase Patient Lookup
+      try {
+        const snap = await getDoc(doc(db, 'patients', code));
+        if (!snap.exists()) {
+          showToast('Código não encontrado. Verifique com seu psicólogo.', 'error');
+          return;
+        }
+        const p = { code: snap.id, ...snap.data() };
+        if (String(p.pin) !== pin) {
+          showToast('PIN incorreto. Tente novamente.', 'error');
+          return;
+        }
+        state.patientsMap[code] = p;
+        state.activePatientCode = code;
+        state.patientTab = 'home';
+        state.rpdWizard.active = false;
+        state.route = 'patient';
+        renderApp();
+      } catch (err) {
+        console.error('Patient login error:', err);
+        if (err.code === 'permission-denied') {
+          showToast('Acesso ao banco ainda não liberado. Contate o psicólogo.', 'error');
+        } else {
+          showToast('Erro de conexão ao verificar acesso.', 'error');
+        }
+      }
+    };
+
+    window.handleTherapistLogin = async function(e) {
+      e.preventDefault();
+      const email = (document.getElementById('t-login-email')?.value || '').trim();
+      const pass = (document.getElementById('t-login-pass')?.value || '').trim();
+      if (!email || !pass) return;
+
+      const btn = document.getElementById('t-login-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Entrando...'; }
+
+      try {
+        state.demoMode = false;
+        await signInWithEmailAndPassword(auth, email, pass);
+        state.route = 'therapist';
+        state.psyNav = 'dashboard';
+        await loadAllForPsychologist();
+      } catch (err) {
+        console.error('Auth error:', err);
+        showToast('E-mail ou senha inválidos no Firebase.', 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'Acessar Painel Clínico'; }
+      }
+    };
+
+    window.enterDemoMode = function() {
+      if (state.lockedCode) return;
+      state.demoMode = true;
+      state.permissionError = false;
+      state.route = 'therapist';
+      state.psyNav = 'dashboard';
+      loadAllForPsychologist();
+      showToast('Modo Demonstração ativado (dados locais).', 'warn');
+    };
+
+    window.goToTherapistLogin = function() {
+      if (state.lockedCode) return;
+      state.route = 'login-therapist';
+      renderApp();
+    };
+
+    window.goToPatientLogin = function() {
+      state.route = 'login-patient';
+      renderApp();
+    };
+
+    window.logoutPatient = function() {
+      stopBreathing();
+      state.activePatientCode = null;
+      state.rpdWizard.active = false;
+      state.route = 'login-patient';
+      renderApp();
+    };
+
+    window.logoutPsychologist = async function() {
+      state.demoMode = false;
+      state.permissionError = false;
+      state.selectedCode = null;
+      if (state.firebaseUser) {
+        try { await signOut(auth); } catch {}
+      }
+      state.route = 'login-patient';
+      renderApp();
+    };
+
+    // =========================================================================
+    // 8. MAIN RENDER ROUTER
+    // =========================================================================
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (state.route === 'login-patient') {
+        root.innerHTML = renderPatientLogin();
+      } else if (state.route === 'login-therapist') {
+        root.innerHTML = renderTherapistLogin();
+      } else if (state.route === 'patient') {
+        root.innerHTML = renderPatientApp();
+      } else if (state.route === 'therapist') {
+        root.innerHTML = renderPsychologistApp();
+      }
+      refreshIcons();
+    }
+
+    // --- 8.1 PATIENT LOGIN SCREEN ---
+    function renderPatientLogin() {
+      const isLocked = !!state.lockedCode;
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center px-4 py-10">
+          <div class="w-full max-w-sm">
+            <div class="text-center mb-7">
+              <div class="w-20 h-20 rounded-3xl bg-white border border-line shadow-sm flex items-center justify-center mx-auto mb-3.5">
+                ${getLogoSvg('w-14 h-14')}
+              </div>
+              <h1 class="text-2xl font-extrabold text-navy tracking-tight">Farol</h1>
+              <p class="text-xs font-medium text-wine mt-0.5">${PROF.shortName} • Psicólogo Clínico • ${PROF.crp}</p>
+            </div>
+
+            <form onsubmit="handlePatientLogin(event)" class="bg-white rounded-3xl border border-line shadow-sm p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5">Código de Acesso</label>
+                ${isLocked ? `
+                  <div class="w-full px-4 py-3 rounded-xl bg-navy-soft border border-line text-sm font-bold text-navy tracking-wider flex items-center justify-between">
+                    <span>${esc(state.lockedCode)}</span>
+                    <i data-lucide="lock" class="w-4 h-4 text-muted"></i>
+                  </div>
+                ` : `
+                  <input id="p-login-code" type="text" required autocomplete="off" placeholder="Ex.: AM01" class="w-full px-4 py-3 rounded-xl border border-line text-sm uppercase font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+                `}
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5">PIN de 4 dígitos</label>
+                <input id="p-login-pin" type="password" inputmode="numeric" maxlength="4" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-line text-base tracking-[0.4em] font-bold focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 bg-navy hover:bg-navy-dark text-white text-sm font-semibold rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                <span>Entrar no meu espaço</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            ${!isLocked ? `
+              <div class="mt-7 text-center">
+                <button type="button" onclick="goToTherapistLogin()" class="text-xs text-muted hover:text-navy transition-colors">
+                  Acesso do Psicólogo
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 8.2 THERAPIST LOGIN SCREEN ---
+    function renderTherapistLogin() {
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center px-4 py-10">
+          <div class="w-full max-w-sm">
+            <div class="text-center mb-6">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-line shadow-sm flex items-center justify-center mx-auto mb-3">
+                ${getLogoSvg('w-12 h-12')}
+              </div>
+              <h1 class="text-xl font-extrabold text-navy">Acesso do Psicólogo</h1>
+              <p class="text-xs text-muted mt-1">${PROF.name} • ${PROF.crp}</p>
+            </div>
+
+            <form onsubmit="handleTherapistLogin(event)" class="bg-white rounded-3xl border border-line shadow-sm p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5">E-mail (Firebase Auth)</label>
+                <input id="t-login-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border border-line text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5">Senha</label>
+                <input id="t-login-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-line text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+              <button id="t-login-btn" type="submit" class="w-full py-3.5 bg-navy hover:bg-navy-dark text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+                Acessar Painel Clínico
+              </button>
+            </form>
+
+            <div class="mt-4 text-center space-y-3">
+              <button type="button" onclick="enterDemoMode()" class="w-full py-2.5 px-4 rounded-xl border border-wine/30 bg-wine-soft/70 hover:bg-wine-soft text-wine text-xs font-semibold transition-colors">
+                Testar no Modo Demonstração (dados locais)
+              </button>
+              <div>
+                <button type="button" onclick="goToPatientLogin()" class="text-xs text-muted hover:text-navy inline-flex items-center gap-1">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar ao acesso do paciente
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. ISOLATED PATIENT SPACE
+    // =========================================================================
+    window.setPatientTab = function(tab) {
+      stopBreathing();
+      state.patientTab = tab;
+      state.rpdWizard.active = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    };
+
+    function renderPatientApp() {
+      const p = state.patientsMap[state.activePatientCode];
+      if (!p) { state.route = 'login-patient'; return renderPatientLogin(); }
+
+      const m = p.modules || { rpd: true, sleep: true, coping: true, plan: true };
+      if (state.patientTab !== 'home' && !m[state.patientTab]) state.patientTab = 'home';
+
+      const navItems = [
+        { id: 'home', label: 'Início', icon: 'home', show: true },
+        { id: 'rpd', label: 'RPD', icon: 'file-text', show: !!m.rpd },
+        { id: 'sleep', label: 'Sono', icon: 'moon', show: !!m.sleep },
+        { id: 'coping', label: 'Enfrentamento', icon: 'heart', show: !!m.coping },
+        { id: 'plan', label: 'Plano', icon: 'check-square', show: !!m.plan }
+      ].filter(i => i.show);
+
+      let body = '';
+      if (state.patientTab === 'rpd') body = renderPatientRpd(p);
+      else if (state.patientTab === 'sleep') body = renderPatientSleep(p);
+      else if (state.patientTab === 'coping') body = renderPatientCoping(p);
+      else if (state.patientTab === 'plan') body = renderPatientPlan(p);
+      else body = renderPatientHome(p);
+
+      return `
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
+          <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-navy-soft flex items-center justify-center">
+                ${getLogoSvg('w-7 h-7')}
+              </div>
+              <div>
+                <div class="text-sm font-bold text-navy leading-tight">Olá, ${esc(p.displayName)}</div>
+                <div class="text-[11px] text-muted">Farol • Seu espaço</div>
+              </div>
+            </div>
+            <button onclick="logoutPatient()" class="text-xs font-medium text-muted hover:text-navy px-2.5 py-1.5 rounded-lg hover:bg-navy-soft flex items-center gap-1">
+              <span>Sair</span>
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <!-- Desktop pill nav -->
+          <div class="hidden sm:flex max-w-xl mx-auto px-4 pb-2.5 gap-1.5">
+            ${navItems.map(item => `
+              <button onclick="setPatientTab('${item.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${state.patientTab === item.id ? 'bg-navy text-white' : 'text-muted hover:bg-navy-soft'}">
+                <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i> ${item.label}
+              </button>
+            `).join('')}
+          </div>
+        </header>
+
+        <main class="flex-1 w-full max-w-xl mx-auto px-4 py-5 pb-24 sm:pb-10">
+          ${body}
+        </main>
+
+        <!-- Mobile bottom nav -->
+        <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-line shadow-[0_-4px_16px_rgba(19,43,79,0.06)]">
+          <div class="flex items-center justify-around px-1 py-2">
+            ${navItems.map(item => `
+              <button onclick="setPatientTab('${item.id}')" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl ${state.patientTab === item.id ? 'text-wine font-semibold' : 'text-muted'}">
+                <i data-lucide="${item.icon}" class="w-5 h-5 mb-0.5"></i>
+                <span class="text-[10px]">${item.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </nav>
+      `;
+    }
+
+    function renderPatientHome(p) {
+      const m = p.modules || {};
+      const rpds = p.rpds || [];
+      const sleeps = p.sleepLogs || [];
+      const tasks = p.actionPlan || [];
+      const pendingTasks = tasks.filter(t => !t.done).length;
+      const avgSleep = sleeps.length ? (sleeps.reduce((a, b) => a + Number(b.duration || 0), 0) / sleeps.length).toFixed(1) + 'h' : '--';
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-gradient-to-br from-navy to-navy-dark text-white rounded-3xl p-5 shadow-md">
+            <p class="text-[11px] uppercase tracking-wider text-white/70 font-semibold">Acompanhamento entre sessões</p>
+            <h2 class="text-lg font-bold mt-1">Como você está se sentindo hoje?</h2>
+            <p class="text-xs text-white/80 mt-1.5 leading-relaxed">Um pensamento automático é apenas uma hipótese da mente, não um fato definitivo.</p>
+            <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/15 text-center">
+              <div><div class="text-lg font-bold">${rpds.length}</div><div class="text-[11px] text-white/75">RPDs</div></div>
+              <div><div class="text-lg font-bold">${avgSleep}</div><div class="text-[11px] text-white/75">Média Sono</div></div>
+              <div><div class="text-lg font-bold">${pendingTasks}</div><div class="text-[11px] text-white/75">Pendentes</div></div>
+            </div>
+          </div>
+
+          ${m.coping ? `
+            <button onclick="setPatientTab('coping')" class="w-full text-left bg-wine-soft hover:bg-wine-soft/80 border border-wine/20 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-wine text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="wind" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-wine text-sm">Precisa de uma pausa agora?</div>
+                  <div class="text-xs text-ink/75">Respiração Guiada 4-4-6 e Cartões de Enfrentamento</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-5 h-5 text-wine shrink-0"></i>
+            </button>
+          ` : ''}
+
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted px-1">Suas ferramentas</h3>
+            ${m.rpd ? `
+              <button onclick="startNewRpd()" class="w-full bg-white hover:border-navy/40 border border-line rounded-2xl p-4 flex items-center justify-between text-left shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-navy-soft text-navy flex items-center justify-center"><i data-lucide="pen-line" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="font-semibold text-ink text-sm">Registrar Pensamento (RPD)</div>
+                    <div class="text-xs text-muted">Passo a passo guiado em 5 etapas</div>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-wine bg-wine-soft px-2.5 py-1 rounded-lg">Novo</span>
+              </button>
+            ` : ''}
+            ${m.sleep ? `
+              <button onclick="setPatientTab('sleep')" class="w-full bg-white hover:border-navy/40 border border-line rounded-2xl p-4 flex items-center justify-between text-left shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-navy-soft text-navy flex items-center justify-center"><i data-lucide="moon" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="font-semibold text-ink text-sm">Diário de Sono (TCC-I)</div>
+                    <div class="text-xs text-muted">Horas dormidas, qualidade e higiene do sono</div>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+              </button>
+            ` : ''}
+            ${m.plan ? `
+              <button onclick="setPatientTab('plan')" class="w-full bg-white hover:border-navy/40 border border-line rounded-2xl p-4 flex items-center justify-between text-left shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-navy-soft text-navy flex items-center justify-center"><i data-lucide="check-square" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="font-semibold text-ink text-sm">Plano de Ação Semanal</div>
+                    <div class="text-xs text-muted">${pendingTasks} tarefa(s) pendente(s)</div>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 9.1 RPD WIZARD & LIST ---
+    window.startNewRpd = function() {
+      state.patientTab = 'rpd';
+      state.rpdWizard = {
+        active: true, step: 1, situation: '', emotions: {},
+        thought: '', belief: 70, evidence: '', friendAdvice: '',
+        distortions: [], alternative: '', reEmotions: {}
+      };
+      renderApp();
+    };
+    window.cancelRpdWizard = function() { state.rpdWizard.active = false; renderApp(); };
+    window.toggleExpandRpd = function(id) { state.expandedRpdId = state.expandedRpdId === id ? null : id; renderApp(); };
+
+    window.rpdToggleEmotion = function(emo) {
+      if (state.rpdWizard.emotions[emo] !== undefined) {
+        delete state.rpdWizard.emotions[emo];
+        delete state.rpdWizard.reEmotions[emo];
+      } else {
+        state.rpdWizard.emotions[emo] = 70;
+        state.rpdWizard.reEmotions[emo] = 35;
+      }
+      renderApp();
+    };
+
+    window.rpdSetEmo = function(emo, val, isRe) {
+      const n = Number(val);
+      if (isRe) {
+        state.rpdWizard.reEmotions[emo] = n;
+        const lbl = document.getElementById(`re-val-${emo}`);
+        if (lbl) lbl.textContent = `${n}%`;
+        const diffEl = document.getElementById(`re-diff-${emo}`);
+        if (diffEl) {
+          const d = (state.rpdWizard.emotions[emo] || 0) - n;
+          diffEl.textContent = d > 0 ? `-${d}%` : (d < 0 ? `+${Math.abs(d)}%` : '0%');
+        }
+      } else {
+        state.rpdWizard.emotions[emo] = n;
+        const lbl = document.getElementById(`emo-val-${emo}`);
+        if (lbl) lbl.textContent = `${n}%`;
+      }
+    };
+
+    window.rpdToggleDist = function(dist) {
+      const i = state.rpdWizard.distortions.indexOf(dist);
+      if (i >= 0) state.rpdWizard.distortions.splice(i, 1);
+      else state.rpdWizard.distortions.push(dist);
+      renderApp();
+    };
+
+    window.rpdNav = function(dir) {
+      const w = state.rpdWizard;
+      if (w.step === 1) {
+        w.situation = (document.getElementById('rpd-sit')?.value || '').trim();
+        if (dir > 0 && !w.situation) { showToast('Descreva a situação.', 'error'); return; }
+      } else if (w.step === 2) {
+        if (dir > 0 && !Object.keys(w.emotions).length) { showToast('Selecione ao menos uma emoção.', 'error'); return; }
+      } else if (w.step === 3) {
+        w.thought = (document.getElementById('rpd-thought')?.value || '').trim();
+        w.belief = Number(document.getElementById('rpd-belief')?.value || 70);
+        if (dir > 0 && !w.thought) { showToast('Escreva o pensamento automático.', 'error'); return; }
+      } else if (w.step === 4) {
+        w.evidence = (document.getElementById('rpd-ev')?.value || '').trim();
+        w.friendAdvice = (document.getElementById('rpd-fr')?.value || '').trim();
+      } else if (w.step === 5) {
+        w.alternative = (document.getElementById('rpd-alt')?.value || '').trim();
+      }
+      w.step = Math.max(1, Math.min(5, w.step + dir));
+      renderApp();
+    };
+
+    window.saveRpd = async function() {
+      const w = state.rpdWizard;
+      w.alternative = (document.getElementById('rpd-alt')?.value || '').trim();
+      const p = state.patientsMap[state.activePatientCode];
+      if (!p) return;
+
+      const newRpd = {
+        id: uid('rpd'),
+        date: new Date().toISOString(),
+        situation: w.situation,
+        emotions: { ...w.emotions },
+        thought: w.thought,
+        belief: w.belief,
+        evidence: w.evidence,
+        friendAdvice: w.friendAdvice,
+        distortions: [...w.distortions],
+        alternative: w.alternative || 'Em elaboração na sessão.',
+        reEmotions: { ...w.reEmotions }
+      };
+      const updated = [newRpd, ...(p.rpds || [])];
+      const ok = await savePatientDoc(p.code, { ...p, rpds: updated });
+      if (ok) {
+        state.rpdWizard.active = false;
+        showToast('RPD salvo com sucesso!');
+        renderApp();
+      }
+    };
+
+    function renderPatientRpd(p) {
+      if (state.rpdWizard.active) return renderRpdWizard();
+      const rpds = p.rpds || [];
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-lg font-bold text-navy">Registro de Pensamentos</h1>
+              <p class="text-xs text-muted">Histórico dos seus RPDs</p>
+            </div>
+            <button onclick="startNewRpd()" class="px-3.5 py-2 bg-wine hover:bg-wine-dark text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Novo RPD
+            </button>
+          </div>
+          ${!rpds.length ? `
+            <div class="bg-white rounded-2xl border border-line p-8 text-center">
+              <p class="text-sm text-muted mb-3">Nenhum registro ainda.</p>
+              <button onclick="startNewRpd()" class="px-4 py-2 bg-navy-soft text-navy font-semibold text-xs rounded-xl">Criar primeiro RPD</button>
+            </div>
+          ` : rpds.map(r => {
+            const exp = state.expandedRpdId === r.id;
+            return `
+              <div class="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+                <button onclick="toggleExpandRpd('${r.id}')" class="w-full text-left p-4 flex items-start justify-between gap-3">
+                  <div class="space-y-1.5 flex-1">
+                    <div class="text-[11px] text-muted font-medium">${fmtDateTime(r.date)}</div>
+                    <div class="text-sm font-semibold text-ink line-clamp-2">${esc(r.situation)}</div>
+                    <div class="flex flex-wrap gap-1.5 pt-0.5">
+                      ${Object.keys(r.emotions || {}).map(e => {
+                        const b = r.emotions[e], a = r.reEmotions?.[e] ?? b, d = b - a;
+                        return `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${d > 0 ? 'bg-emerald-50 text-ok border-emerald-200' : 'bg-navy-soft text-navy border-line'}">${esc(e)}: ${b}% → ${a}%</span>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                  <i data-lucide="${exp ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-muted mt-1 shrink-0"></i>
+                </button>
+                ${exp ? `
+                  <div class="px-4 pb-4 pt-2 border-t border-line space-y-2.5 text-xs">
+                    <div class="bg-navy-soft/60 rounded-xl p-3">
+                      <div class="font-semibold text-muted uppercase text-[10px]">Pensamento Automático (${r.belief}%)</div>
+                      <p class="text-ink italic mt-0.5">"${esc(r.thought)}"</p>
+                    </div>
+                    ${(r.distortions?.length) ? `<div class="flex flex-wrap gap-1">${r.distortions.map(d => `<span class="px-2 py-0.5 rounded bg-amber-50 text-warn border border-amber-200 text-[10px] font-medium">${esc(d)}</span>`).join('')}</div>` : ''}
+                    <div class="bg-wine-soft/60 rounded-xl p-3 border border-wine/15">
+                      <div class="font-semibold text-wine uppercase text-[10px]">Pensamento Alternativo</div>
+                      <p class="text-ink mt-0.5">${esc(r.alternative)}</p>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderRpdWizard() {
+      const w = state.rpdWizard;
+      const pct = (w.step / 5) * 100;
+      let content = '';
+
+      if (w.step === 1) {
+        content = `
+          <h2 class="text-lg font-bold text-navy mb-1">1. Situação</h2>
+          <p class="text-xs text-muted mb-3">O que aconteceu? Onde você estava e com quem?</p>
+          <textarea id="rpd-sit" rows="4" placeholder="Descreva brevemente o momento..." class="w-full p-3.5 rounded-xl border border-line text-sm focus:outline-none focus:border-navy">${esc(w.situation)}</textarea>
+        `;
+      } else if (w.step === 2) {
+        const sel = Object.keys(w.emotions);
+        content = `
+          <h2 class="text-lg font-bold text-navy mb-1">2. Emoções</h2>
+          <p class="text-xs text-muted mb-3">Toque nas emoções presentes e ajuste a intensidade (0 a 100%).</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${EMOTIONS_LIST.map(e => `<button type="button" onclick="rpdToggleEmotion('${e}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border ${w.emotions[e] !== undefined ? 'bg-wine text-white border-wine' : 'bg-white text-ink border-line'}">${e}</button>`).join('')}
+          </div>
+          ${sel.length ? `<div class="space-y-3 bg-navy-soft/50 p-4 rounded-xl">${sel.map(e => `
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1"><span>${e}</span><span id="emo-val-${e}" class="text-wine">${w.emotions[e]}%</span></div>
+              <input type="range" min="0" max="100" step="5" value="${w.emotions[e]}" oninput="rpdSetEmo('${e}', this.value, false)" class="w-full" />
+            </div>`).join('')}</div>` : '<p class="text-xs text-muted italic">Selecione ao menos uma emoção.</p>'}
+        `;
+      } else if (w.step === 3) {
+        content = `
+          <h2 class="text-lg font-bold text-navy mb-1">3. Pensamento Automático</h2>
+          <p class="text-xs text-muted mb-3">O que passou pela sua cabeça naquele instante?</p>
+          <textarea id="rpd-thought" rows="3" placeholder="Ex.: Vai dar tudo errado..." class="w-full p-3.5 rounded-xl border border-line text-sm mb-4 focus:outline-none focus:border-navy">${esc(w.thought)}</textarea>
+          <div class="bg-navy-soft/50 p-4 rounded-xl">
+            <div class="flex justify-between text-xs font-semibold mb-1"><span>Nível de crença</span><span id="belief-lbl" class="text-wine">${w.belief}%</span></div>
+            <input id="rpd-belief" type="range" min="0" max="100" step="5" value="${w.belief}" oninput="document.getElementById('belief-lbl').textContent=this.value+'%'" class="w-full" />
+          </div>
+        `;
+      } else if (w.step === 4) {
+        content = `
+          <h2 class="text-lg font-bold text-navy mb-1">4. Questionamento Socrático</h2>
+          <p class="text-xs text-muted mb-3">Examine as evidências e identifique possíveis distorções (opcional).</p>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1">Evidências a favor ou contra esse pensamento:</label>
+              <textarea id="rpd-ev" rows="2" class="w-full p-3 rounded-xl border border-line text-sm">${esc(w.evidence)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1">O que eu diria a um amigo nessa situação?</label>
+              <textarea id="rpd-fr" rows="2" class="w-full p-3 rounded-xl border border-line text-sm">${esc(w.friendAdvice)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-2">Distorções cognitivas:</label>
+              <div class="flex flex-wrap gap-1.5">
+                ${DISTORTIONS_LIST.map(d => `<button type="button" onclick="rpdToggleDist('${d}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border ${w.distortions.includes(d) ? 'bg-navy text-white border-navy' : 'bg-white text-ink border-line'}">${d}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const sel = Object.keys(w.emotions);
+        content = `
+          <h2 class="text-lg font-bold text-navy mb-1">5. Pensamento Alternativo</h2>
+          <p class="text-xs text-muted mb-3">Escreva uma perspectiva mais equilibrada e reavalie a emoção.</p>
+          <textarea id="rpd-alt" rows="3" placeholder="Uma forma mais realista de enxergar isso..." class="w-full p-3.5 rounded-xl border border-line text-sm mb-4">${esc(w.alternative)}</textarea>
+          <div class="space-y-3 bg-wine-soft/60 p-4 rounded-xl border border-wine/15">
+            <div class="text-xs font-bold text-wine">Reavaliação Emocional</div>
+            ${sel.map(e => {
+              const b = w.emotions[e], a = w.reEmotions[e] ?? b, d = b - a;
+              return `
+                <div>
+                  <div class="flex justify-between items-center text-xs font-semibold mb-1">
+                    <span>${e} <span class="text-muted font-normal">(antes ${b}%)</span></span>
+                    <div class="flex items-center gap-2">
+                      <span id="re-diff-${e}" class="text-[10px] font-bold text-ok bg-emerald-100 px-1.5 py-0.5 rounded">${d > 0 ? `-${d}%` : '0%'}</span>
+                      <span id="re-val-${e}" class="text-wine">${a}%</span>
+                    </div>
+                  </div>
+                  <input type="range" min="0" max="100" step="5" value="${a}" oninput="rpdSetEmo('${e}', this.value, true)" class="w-full" />
+                </div>`;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-3xl border border-line shadow-sm p-5 space-y-5">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-muted mb-2">
+              <span>Etapa ${w.step} de 5</span>
+              <button onclick="cancelRpdWizard()" class="hover:text-ink">Cancelar</button>
+            </div>
+            <div class="w-full h-2 bg-navy-soft rounded-full overflow-hidden">
+              <div class="h-full bg-wine rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div>${content}</div>
+          <div class="flex justify-between pt-3 border-t border-line">
+            ${w.step > 1 ? `<button onclick="rpdNav(-1)" class="px-4 py-2 rounded-xl text-sm font-medium text-muted hover:bg-navy-soft">Voltar</button>` : '<div></div>'}
+            ${w.step < 5
+              ? `<button onclick="rpdNav(1)" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy hover:bg-navy-dark text-white">Avançar</button>`
+              : `<button onclick="saveRpd()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-wine hover:bg-wine-dark text-white">Concluir RPD</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 9.2 SLEEP DIARY ---
+    window.toggleSleepTips = function() { state.sleepTipsOpen = !state.sleepTipsOpen; renderApp(); };
+
+    window.handleSaveSleep = async function(e) {
+      e.preventDefault();
+      const p = state.patientsMap[state.activePatientCode];
+      if (!p) return;
+      const bedTime = document.getElementById('sl-bed').value;
+      const wakeTime = document.getElementById('sl-wake').value;
+      const awakenings = Number(document.getElementById('sl-awake').value);
+      const quality = Number(document.getElementById('sl-qual').value);
+      const note = document.getElementById('sl-note').value.trim();
+      const duration = calcSleepHours(bedTime, wakeTime);
+
+      const newLog = { id: uid('sl'), date: new Date().toISOString(), bedTime, wakeTime, duration, awakenings, quality, note };
+      const ok = await savePatientDoc(p.code, { ...p, sleepLogs: [newLog, ...(p.sleepLogs || [])] });
+      if (ok) showToast(`Sono registrado (${duration}h)!`);
+    };
+
+    function renderSleepChart(logs) {
+      const recent = [...(logs || [])].slice(0, 7).reverse();
+      if (!recent.length) return `<p class="text-xs text-muted text-center py-6">Sem registros de sono ainda.</p>`;
+      const w = 320, h = 130, padB = 22, padT = 18;
+      const barW = Math.min(26, (w - 30) / recent.length - 10);
+      const step = (w - 20) / recent.length;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-36 overflow-visible">
+          <line x1="8" y1="${h - padB}" x2="${w - 8}" y2="${h - padB}" stroke="#E5E9F0" stroke-width="1" />
+          ${recent.map((l, i) => {
+            const dur = Math.min(11, Math.max(0.5, Number(l.duration || 0)));
+            const barH = (dur / 10) * (h - padB - padT);
+            const x = 10 + i * step + (step - barW) / 2;
+            const y = h - padB - barH;
+            const color = l.quality >= 4 ? '#132B4F' : (l.quality === 3 ? '#B86E00' : '#801643');
+            return `
+              <g>
+                <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="6" fill="${color}" opacity="0.9"></rect>
+                <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="9" font-weight="600" fill="#142136">${l.duration}h</text>
+                <text x="${x + barW / 2}" y="${h - 6}" text-anchor="middle" font-size="9" fill="#5B6B82">${fmtDateOnly(l.date).slice(0, 5)}</text>
+              </g>`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderPatientSleep(p) {
+      return `
+        <div class="space-y-4">
+          <div>
+            <h1 class="text-lg font-bold text-navy">Diário de Sono (TCC-I)</h1>
+            <p class="text-xs text-muted">Acompanhe seu descanso noturno</p>
+          </div>
+          <form onsubmit="handleSaveSleep(event)" class="bg-white rounded-2xl border border-line p-4 shadow-sm space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold text-ink mb-1">Deitou às</label><input id="sl-bed" type="time" value="23:30" required class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+              <div><label class="block text-xs font-semibold text-ink mb-1">Acordou às</label><input id="sl-wake" type="time" value="06:45" required class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold text-ink mb-1">Despertares</label><input id="sl-awake" type="number" min="0" max="15" value="0" class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">Qualidade</label>
+                <select id="sl-qual" class="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+                  <option value="5">★★★★★ Ótima</option>
+                  <option value="4" selected>★★★★ Boa</option>
+                  <option value="3">★★★ Regular</option>
+                  <option value="2">★★ Ruim</option>
+                  <option value="1">★ Péssima</option>
+                </select>
+              </div>
+            </div>
+            <input id="sl-note" type="text" placeholder="Observações (opcional)" class="w-full px-3.5 py-2 rounded-xl border border-line text-sm" />
+            <button type="submit" class="w-full py-2.5 bg-navy hover:bg-navy-dark text-white text-sm font-semibold rounded-xl">Salvar Registro</button>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-line p-4 shadow-sm">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">Noites recentes</h3>
+            ${renderSleepChart(p.sleepLogs)}
+          </div>
+
+          <div class="bg-navy-soft/80 rounded-2xl border border-line overflow-hidden">
+            <button onclick="toggleSleepTips()" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+              <span class="text-navy font-semibold text-sm flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-wine"></i> Dicas de Higiene do Sono</span>
+              <i data-lucide="${state.sleepTipsOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-navy"></i>
+            </button>
+            ${state.sleepTipsOpen ? `
+              <div class="px-4 pb-4 space-y-2 border-t border-line pt-3">
+                ${SLEEP_TIPS.map(t => `<div class="bg-white rounded-xl p-3 border border-line"><div class="text-xs font-bold text-navy">${t.title}</div><div class="text-xs text-muted mt-0.5">${t.desc}</div></div>`).join('')}
+              </div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 9.3 COPING CARDS + BREATHING 4-4-6 ---
+    function stopBreathing() {
+      if (state.breathing.timerId) clearInterval(state.breathing.timerId);
+      state.breathing.running = false;
+      state.breathing.phase = 'Pronto para começar';
+      state.breathing.secondsLeft = 0;
+      state.breathing.cssClass = '';
+    }
+
+    window.toggleBreathing = function() {
+      if (state.breathing.running) { stopBreathing(); renderApp(); return; }
+      state.breathing.running = true;
+      const phases = [
+        { name: 'Inspire pelo nariz...', sec: 4, css: 'breath-inhale' },
+        { name: 'Segure suavemente...', sec: 4, css: 'breath-hold' },
+        { name: 'Expire devagar pela boca...', sec: 6, css: 'breath-exhale' }
+      ];
+      let idx = 0;
+      function run() {
+        if (!state.breathing.running) return;
+        const cur = phases[idx];
+        state.breathing.phase = cur.name;
+        state.breathing.secondsLeft = cur.sec;
+        state.breathing.cssClass = cur.css;
+        updateBreathDom();
+        state.breathing.timerId = setInterval(() => {
+          state.breathing.secondsLeft--;
+          if (state.breathing.secondsLeft <= 0) {
+            clearInterval(state.breathing.timerId);
+            idx = (idx + 1) % phases.length;
+            run();
+          } else updateBreathDom();
+        }, 1000);
+      }
+      run();
+    };
+
+    function updateBreathDom() {
+      const c = document.getElementById('breath-circle');
+      if (!c) return;
+      c.className = `breath-circle w-28 h-28 rounded-full border-4 border-line flex items-center justify-center mx-auto my-4 ${state.breathing.cssClass || 'bg-navy-soft'}`;
+      document.getElementById('breath-count').textContent = state.breathing.running ? `${state.breathing.secondsLeft}s` : '4-4-6';
+      document.getElementById('breath-label').textContent = state.breathing.phase;
+      document.getElementById('breath-btn').textContent = state.breathing.running ? 'Pausar Respiração' : 'Iniciar Respiração 4-4-6';
+    }
+
+    window.toggleAddPersonalCard = function() { state.showAddPatientCard = !state.showAddPatientCard; renderApp(); };
+    window.handleAddPersonalCard = async function(e) {
+      e.preventDefault();
+      const p = state.patientsMap[state.activePatientCode];
+      if (!p) return;
+      const title = document.getElementById('pc-title').value.trim();
+      const content = document.getElementById('pc-content').value.trim();
+      const ok = await savePatientDoc(p.code, { ...p, copingCards: [{ id: uid('cc'), title, content, author: 'patient' }, ...(p.copingCards || [])] });
+      if (ok) { state.showAddPatientCard = false; showToast('Cartão salvo!'); }
+    };
+
+    function renderPatientCoping(p) {
+      const cards = p.copingCards || [];
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div><h1 class="text-lg font-bold text-navy">Cartões de Enfrentamento</h1><p class="text-xs text-muted">Regulação rápida para momentos difíceis</p></div>
+            <button onclick="toggleAddPersonalCard()" class="px-3 py-2 bg-white border border-line text-navy text-xs font-semibold rounded-xl">+ Meu Cartão</button>
+          </div>
+
+          ${state.showAddPatientCard ? `
+            <form onsubmit="handleAddPersonalCard(event)" class="bg-white rounded-2xl border border-navy/30 p-4 space-y-2.5">
+              <input id="pc-title" type="text" required placeholder="Título curto" class="w-full px-3 py-2 rounded-xl border border-line text-sm" />
+              <textarea id="pc-content" rows="2" required placeholder="Frase ou lembrete que te ajuda..." class="w-full px-3 py-2 rounded-xl border border-line text-sm"></textarea>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleAddPersonalCard()" class="px-3 py-1.5 text-xs text-muted">Cancelar</button>
+                <button type="submit" class="px-4 py-1.5 bg-navy text-white text-xs font-semibold rounded-xl">Salvar</button>
+              </div>
+            </form>` : ''}
+
+          <div class="bg-white rounded-3xl border border-line p-5 text-center shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-wine">Respiração Guiada</div>
+            <div id="breath-circle" class="breath-circle w-28 h-28 rounded-full border-4 border-line flex items-center justify-center mx-auto my-4 ${state.breathing.cssClass || 'bg-navy-soft'}">
+              <span id="breath-count" class="text-xl font-extrabold text-navy">${state.breathing.running ? state.breathing.secondsLeft + 's' : '4-4-6'}</span>
+            </div>
+            <p id="breath-label" class="text-sm font-medium text-ink mb-3">${state.breathing.phase}</p>
+            <button id="breath-btn" onclick="toggleBreathing()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-wine hover:bg-wine-dark text-white">
+              ${state.breathing.running ? 'Pausar Respiração' : 'Iniciar Respiração 4-4-6'}
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${cards.map(c => `
+              <div class="bg-white rounded-2xl border-l-4 ${c.author === 'therapist' ? 'border-l-navy' : 'border-l-wine'} border border-line p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="font-bold text-ink text-sm">${esc(c.title)}</h3>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${c.author === 'therapist' ? 'bg-navy-soft text-navy' : 'bg-wine-soft text-wine'}">${c.author === 'therapist' ? 'Sessão' : 'Meu Cartão'}</span>
+                </div>
+                <p class="text-xs text-muted leading-relaxed">${esc(c.content)}</p>
+              </div>
+            `).join('') || '<p class="text-xs text-muted text-center py-6">Nenhum cartão cadastrado.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 9.4 ACTION PLAN ---
+    window.patientToggleTask = async function(taskId) {
+      const p = state.patientsMap[state.activePatientCode];
+      if (!p) return;
+      const updated = (p.actionPlan || []).map(t => t.id === taskId ? { ...t, done: !t.done } : t);
+      await savePatientDoc(p.code, { ...p, actionPlan: updated });
+    };
+
+    function renderPatientPlan(p) {
+      const tasks = p.actionPlan || [];
+      const done = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+      return `
+        <div class="space-y-4">
+          <div><h1 class="text-lg font-bold text-navy">Plano de Ação Semanal</h1><p class="text-xs text-muted">Combinados da sessão</p></div>
+          <div class="bg-white rounded-2xl border border-line p-4 shadow-sm">
+            <div class="flex justify-between text-xs font-semibold mb-2"><span>Progresso</span><span class="text-wine">${pct}% (${done}/${tasks.length})</span></div>
+            <div class="w-full h-2.5 bg-navy-soft rounded-full overflow-hidden"><div class="h-full bg-wine rounded-full transition-all" style="width:${pct}%"></div></div>
+          </div>
+          <div class="space-y-2.5">
+            ${tasks.map(t => `
+              <label class="flex items-start gap-3 bg-white rounded-2xl border ${t.done ? 'border-ok/30 bg-emerald-50/30' : 'border-line'} p-4 shadow-sm cursor-pointer">
+                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="patientToggleTask('${t.id}')" class="mt-0.5 w-5 h-5 rounded accent-[#1E7A56] shrink-0" />
+                <span class="text-sm ${t.done ? 'line-through text-muted' : 'text-ink font-medium'}">${esc(t.title)}</span>
+              </label>
+            `).join('') || '<div class="bg-white rounded-2xl border border-line p-8 text-center text-xs text-muted">Nenhuma tarefa combinada ainda.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. EXPANDED PSYCHOLOGIST PANEL
+    // =========================================================================
+    window.setPsyNav = function(nav) {
+      state.psyNav = nav;
+      if (nav !== 'patients') state.selectedCode = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    };
+
+    window.openPatientDetail = function(code) {
+      state.psyNav = 'patients';
+      state.selectedCode = code;
+      state.psyPatientTab = 'farol';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    };
+
+    window.setPsyPatientTab = function(tab) {
+      state.psyPatientTab = tab;
+      renderApp();
+    };
+
+    function getAllCodes() {
+      return Array.from(new Set([...Object.keys(state.clinicalMap), ...Object.keys(state.patientsMap)])).sort();
+    }
+
+    function getAllPayments() {
+      const list = [];
+      for (const code of getAllCodes()) {
+        const c = state.clinicalMap[code];
+        if (!c) continue;
+        (c.payments || []).forEach(pm => list.push({ ...pm, code, patientName: c.fullName || code }));
+      }
+      return list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function renderPsychologistApp() {
+      const navItems = [
+        { id: 'dashboard', label: 'Visão Geral', icon: 'layout-dashboard' },
+        { id: 'patients', label: 'Pacientes', icon: 'users' },
+        { id: 'finance', label: 'Financeiro', icon: 'wallet' },
+        { id: 'settings', label: 'Configurações', icon: 'settings' }
+      ];
+
+      let mainContent = '';
+      if (state.permissionError) {
+        mainContent = `
+          <div class="bg-white rounded-3xl border border-warn/40 p-6 sm:p-8 max-w-2xl mx-auto shadow-sm space-y-4">
+            <div class="flex items-center gap-3 text-warn">
+              <i data-lucide="shield-alert" class="w-7 h-7 shrink-0"></i>
+              <h2 class="text-lg font-bold text-ink">Regras do Firestore ainda não publicadas</h2>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Seu login no Firebase (<strong>${esc(state.firebaseUser?.email || '')}</strong>) funcionou! Agora falta apenas colar as Regras de Segurança na aba <strong>Firestore Database → Regras</strong> do console do Firebase para liberar a leitura e gravação.
+            </p>
+            <pre class="bg-navy-dark text-white/90 text-xs p-4 rounded-2xl overflow-x-auto">${esc(FIRESTORE_RULES_SNIPPET)}</pre>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyFirestoreRules()" class="px-4 py-2.5 bg-navy text-white text-xs font-semibold rounded-xl">Copiar Regras</button>
+              <button onclick="retryFirebaseLoad()" class="px-4 py-2.5 bg-navy-soft text-navy text-xs font-semibold rounded-xl">Já publiquei, recarregar</button>
+              <button onclick="enterDemoMode()" class="px-4 py-2.5 bg-wine-soft text-wine text-xs font-semibold rounded-xl">Abrir Modo Demonstração</button>
+            </div>
+          </div>
+        `;
+      } else if (state.psyNav === 'dashboard') {
+        mainContent = renderPsyDashboard();
+      } else if (state.psyNav === 'patients') {
+        mainContent = state.selectedCode ? renderPsyPatientDetail(state.selectedCode) : renderPsyPatientsList();
+      } else if (state.psyNav === 'finance') {
+        mainContent = renderPsyFinance();
+      } else {
+        mainContent = renderPsySettings();
+      }
+
+      return `
+        <div class="flex-1 flex flex-col lg:flex-row min-h-screen">
+          <!-- Desktop Sidebar -->
+          <aside class="hidden lg:flex flex-col w-64 bg-navy text-white shrink-0 p-5 justify-between sticky top-0 h-screen">
+            <div class="space-y-6">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shrink-0">
+                  ${getLogoSvg('w-8 h-8')}
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-lg leading-tight">Farol</div>
+                  <div class="text-[11px] text-white/70">${PROF.shortName}</div>
+                  <div class="text-[10px] text-white/50">${PROF.crp}</div>
+                </div>
+              </div>
+
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${state.demoMode ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200'}">
+                <span class="w-2 h-2 rounded-full ${state.demoMode ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
+                ${state.demoMode ? 'Modo Demonstração' : 'Firebase Online'}
+              </div>
+
+              <nav class="space-y-1">
+                ${navItems.map(n => `
+                  <button onclick="setPsyNav('${n.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${state.psyNav === n.id ? 'bg-wine text-white shadow-sm' : 'text-white/75 hover:bg-white/10 hover:text-white'}">
+                    <i data-lucide="${n.icon}" class="w-4 h-4"></i>
+                    <span>${n.label}</span>
+                  </button>
+                `).join('')}
+              </nav>
+            </div>
+
+            <button onclick="logoutPsychologist()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white">
+              <i data-lucide="log-out" class="w-4 h-4"></i> Sair da Conta
+            </button>
+          </aside>
+
+          <!-- Mobile Top Nav -->
+          <header class="lg:hidden sticky top-0 z-30 bg-navy text-white px-4 py-3">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center">${getLogoSvg('w-6 h-6')}</div>
+                <div>
+                  <div class="text-sm font-bold leading-tight">Farol • ${PROF.shortName}</div>
+                  <div class="text-[10px] text-white/70">${state.demoMode ? 'Modo Demonstração' : 'Firebase Online'}</div>
+                </div>
+              </div>
+              <button onclick="logoutPsychologist()" class="p-1.5 rounded-lg bg-white/10 text-white/80"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+              ${navItems.map(n => `
+                <button onclick="setPsyNav('${n.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${state.psyNav === n.id ? 'bg-wine text-white' : 'bg-white/10 text-white/80'}">${n.label}</button>
+              `).join('')}
+            </div>
+          </header>
+
+          <!-- Main Content Area -->
+          <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+            ${mainContent}
+          </main>
+        </div>
+      `;
+    }
+
+    // --- 10.1 DASHBOARD ---
+    function renderPsyDashboard() {
+      const codes = getAllCodes();
+      const allPayments = getAllPayments();
+      const received = allPayments.filter(p => p.status === 'Pago').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const pending = allPayments.filter(p => p.status !== 'Pago').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const alerts = codes.filter(code => {
+        const c = state.clinicalMap[code];
+        return c && c.planType === 'Pacote Mensal' && Number(c.packageUsed || 0) >= Number(c.packageTotal || 4) - 1;
+      });
+
+      const upcoming = codes
+        .map(code => ({ code, c: state.clinicalMap[code] || {}, p: state.patientsMap[code] || {} }))
+        .sort((a, b) => `${a.c.nextSessionDate || '9999'} ${a.c.nextSessionTime || ''}`.localeCompare(`${b.c.nextSessionDate || '9999'} ${b.c.nextSessionTime || ''}`));
+
+      // Recent patient activity (RPDs)
+      const recentActivity = [];
+      codes.forEach(code => {
+        const p = state.patientsMap[code];
+        const c = state.clinicalMap[code];
+        (p?.rpds || []).slice(0, 2).forEach(r => recentActivity.push({ type: 'RPD', code, name: c?.fullName || p.displayName, date: r.date, r }));
+      });
+      recentActivity.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-navy">Visão Geral</h1>
+              <p class="text-sm text-muted">Resumo do consultório e registros recentes no Farol</p>
+            </div>
+            <button onclick="openNewPatientModal()" class="px-4 py-2.5 bg-wine hover:bg-wine-dark text-white text-sm font-semibold rounded-xl shadow-sm flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Novo Paciente
+            </button>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl border border-line p-4 shadow-sm">
+              <div class="text-xs font-semibold text-muted">Pacientes Ativos</div>
+              <div class="text-2xl font-extrabold text-navy mt-1">${codes.length}</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-line p-4 shadow-sm">
+              <div class="text-xs font-semibold text-muted">Recebido</div>
+              <div class="text-2xl font-extrabold text-ok mt-1">${fmtMoney(received)}</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-line p-4 shadow-sm">
+              <div class="text-xs font-semibold text-muted">Previsto / Pendente</div>
+              <div class="text-2xl font-extrabold text-warn mt-1">${fmtMoney(pending)}</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-line p-4 shadow-sm">
+              <div class="text-xs font-semibold text-muted">Alertas de Pacote</div>
+              <div class="text-2xl font-extrabold text-wine mt-1">${alerts.length}</div>
+            </div>
+          </div>
+
+          <!-- Próximas Sessões -->
+          <div class="bg-white rounded-3xl border border-line shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+              <h2 class="text-base font-bold text-navy">Próximas Sessões</h2>
+              <span class="text-xs text-muted">Confirmação 24h via WhatsApp</span>
+            </div>
+            ${!upcoming.length ? `
+              <div class="p-8 text-center">
+                <p class="text-sm text-muted mb-3">Nenhum paciente cadastrado ainda.</p>
+                <button onclick="openNewPatientModal()" class="px-4 py-2 bg-navy text-white text-xs font-semibold rounded-xl">+ Cadastrar Primeiro Paciente</button>
+              </div>
+            ` : `
+              <div class="divide-y divide-line">
+                ${upcoming.map(({ code, c }) => `
+                  <div class="p-4 sm:px-5 flex flex-wrap items-center justify-between gap-3 hover:bg-canvas/60">
+                    <div onclick="openPatientDetail('${code}')" class="cursor-pointer">
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-ink text-sm">${esc(c.fullName || code)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-navy-soft text-navy">${esc(c.modality || 'Presencial')}</span>
+                      </div>
+                      <div class="text-xs text-muted mt-0.5">
+                        ${c.nextSessionDate ? `${fmtDateOnly(c.nextSessionDate)} às ${c.nextSessionTime || '--:--'}` : 'Sem data definida'} •
+                        ${c.planType === 'Pacote Mensal' ? `Pacote ${c.packageUsed || 0}/${c.packageTotal || 4}` : `Avulso ${fmtMoney(c.sessionValue || 160)}`}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${c.paymentStatus === 'Pago' ? 'bg-emerald-50 text-ok' : 'bg-amber-50 text-warn'}">${esc(c.paymentStatus || 'Pendente')}</span>
+                      <button onclick="sendQuickConfirm24h('${code}')" class="px-3 py-1.5 bg-ok hover:opacity-90 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Confirmar 24h
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Atividade Recente no Farol -->
+          <div class="bg-white rounded-3xl border border-line shadow-sm p-5">
+            <h2 class="text-base font-bold text-navy mb-3">Atividade Recente no Farol (Revisão Pré-Sessão)</h2>
+            ${!recentActivity.length ? '<p class="text-xs text-muted">Nenhum RPD enviado pelos pacientes ainda.</p>' : `
+              <div class="space-y-2.5">
+                ${recentActivity.slice(0, 5).map(item => `
+                  <div onclick="openPatientDetail('${item.code}')" class="p-3.5 rounded-2xl border border-line hover:border-navy/40 cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-bold text-navy">${esc(item.name)} <span class="font-normal text-muted">• ${fmtDateTime(item.date)}</span></div>
+                      <div class="text-xs text-ink mt-0.5 line-clamp-1">${esc(item.r.situation)}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                      ${Object.keys(item.r.emotions || {}).map(e => {
+                        const b = item.r.emotions[e], a = item.r.reEmotions?.[e] ?? b;
+                        return `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-ok">${esc(e)} ${b}%→${a}%</span>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 10.2 PATIENTS LIST ---
+    window.setSearch = function(val) { state.searchQuery = val.toLowerCase(); renderApp(); };
+    window.setPatientFilter = function(f) { state.patientFilter = f; renderApp(); };
+
+    function renderPsyPatientsList() {
+      const codes = getAllCodes().filter(code => {
+        const c = state.clinicalMap[code] || {};
+        const p = state.patientsMap[code] || {};
+        const matchSearch = !state.searchQuery ||
+          (c.fullName || '').toLowerCase().includes(state.searchQuery) ||
+          (p.displayName || '').toLowerCase().includes(state.searchQuery) ||
+          code.toLowerCase().includes(state.searchQuery);
+        if (!matchSearch) return false;
+        if (state.patientFilter === 'package') return c.planType === 'Pacote Mensal';
+        if (state.patientFilter === 'single') return c.planType !== 'Pacote Mensal';
+        if (state.patientFilter === 'pending') return c.paymentStatus !== 'Pago';
+        return true;
+      });
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-2xl font-extrabold text-navy">Pacientes</h1>
+            <button onclick="openNewPatientModal()" class="px-4 py-2.5 bg-wine hover:bg-wine-dark text-white text-sm font-semibold rounded-xl shadow-sm flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Novo Paciente
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="text" value="${esc(state.searchQuery)}" oninput="setSearch(this.value)" placeholder="Buscar por nome ou código..." class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-navy" />
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                { id: 'all', label: 'Todos' },
+                { id: 'package', label: 'Pacote Mensal' },
+                { id: 'single', label: 'Avulso' },
+                { id: 'pending', label: 'Pendente' }
+              ].map(f => `<button onclick="setPatientFilter('${f.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold ${state.patientFilter === f.id ? 'bg-navy text-white' : 'bg-white border border-line text-muted'}">${f.label}</button>`).join('')}
+            </div>
+          </div>
+
+          ${!codes.length ? `
+            <div class="bg-white rounded-3xl border border-line p-10 text-center">
+              <p class="text-sm text-muted mb-4">Nenhum paciente encontrado.</p>
+              <button onclick="openNewPatientModal()" class="px-4 py-2.5 bg-navy text-white text-xs font-semibold rounded-xl">+ Cadastrar Primeiro Paciente</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${codes.map(code => {
+                const c = state.clinicalMap[code] || {};
+                const p = state.patientsMap[code] || {};
+                return `
+                  <div onclick="openPatientDetail('${code}')" class="bg-white hover:border-navy/50 border border-line rounded-2xl p-5 shadow-sm cursor-pointer transition-all flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-ink text-base truncate">${esc(c.fullName || p.displayName || code)}</span>
+                        <span class="text-[11px] font-bold bg-navy-soft text-navy px-2 py-0.5 rounded-lg">${esc(code)}</span>
+                      </div>
+                      <div class="text-xs text-muted mt-1">${esc(c.modality || 'Presencial')} • ${c.planType === 'Pacote Mensal' ? `Pacote ${c.packageUsed || 0}/${c.packageTotal || 4}` : `Avulso ${fmtMoney(c.sessionValue || 160)}`}</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-line text-xs">
+                      <span class="text-muted">${(p.rpds || []).length} RPDs • ${(c.evolutions || []).length} evoluções</span>
+                      <span class="font-semibold ${c.paymentStatus === 'Pago' ? 'text-ok' : 'text-warn'}">${esc(c.paymentStatus || 'Pendente')}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- 10.3 PATIENT DETAIL VIEW (6 TABS) ---
+    function renderPsyPatientDetail(code) {
+      const p = state.patientsMap[code] || { code, modules: {}, rpds: [], sleepLogs: [], copingCards: [], actionPlan: [] };
+      const c = state.clinicalMap[code] || { code, fullName: p.displayName || code, anamnesis: {}, evolutions: [], payments: [] };
+
+      const tabs = [
+        { id: 'farol', label: 'App Farol' },
+        { id: 'evolutions', label: 'Evolução (4 Blocos)' },
+        { id: 'anamnesis', label: 'Ficha & Anamnese' },
+        { id: 'package', label: 'Pacote & Agenda' },
+        { id: 'whatsapp', label: 'WhatsApp & Acesso' },
+        { id: 'pdf', label: 'Exportar / PDF' }
+      ];
+
+      let tabBody = '';
+      if (state.psyPatientTab === 'farol') tabBody = renderTabFarol(p);
+      else if (state.psyPatientTab === 'evolutions') tabBody = renderTabEvolutions(c);
+      else if (state.psyPatientTab === 'anamnesis') tabBody = renderTabAnamnesis(c);
+      else if (state.psyPatientTab === 'package') tabBody = renderTabPackage(c);
+      else if (state.psyPatientTab === 'whatsapp') tabBody = renderTabWhatsApp(p, c);
+      else tabBody = renderTabPdf(p, c);
+
+      return `
+        <div class="space-y-5">
+          <!-- Header -->
+          <div class="bg-white rounded-3xl border border-line p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button onclick="setPsyNav('patients')" class="p-2 rounded-xl bg-navy-soft text-navy hover:bg-navy hover:text-white transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+              </button>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 class="text-xl font-extrabold text-navy">${esc(c.fullName || p.displayName)}</h1>
+                  <span class="text-xs font-bold bg-navy-soft text-navy px-2.5 py-0.5 rounded-lg">${esc(code)}</span>
+                  <span class="text-xs font-semibold bg-wine-soft text-wine px-2.5 py-0.5 rounded-lg">${esc(c.modality || 'Presencial')}</span>
+                </div>
+                <p class="text-xs text-muted mt-1">
+                  ${c.planType === 'Pacote Mensal' ? `Pacote Mensal: ${c.packageUsed || 0} de ${c.packageTotal || 4} sessões` : `Avulso (${fmtMoney(c.sessionValue || 160)})`} •
+                  Pagamento: <strong>${esc(c.paymentStatus || 'Pendente')}</strong>
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="incrementSession('${code}')" class="px-3.5 py-2 bg-navy hover:bg-navy-dark text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Registrar Sessão Realizada
+              </button>
+              <button onclick="setPsyPatientTab('pdf')" class="px-3.5 py-2 bg-white border border-line hover:bg-navy-soft text-navy text-xs font-semibold rounded-xl flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i> Imprimir / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Tabs -->
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            ${tabs.map(t => `
+              <button onclick="setPsyPatientTab('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${state.psyPatientTab === t.id ? 'bg-wine text-white shadow-sm' : 'bg-white border border-line text-muted hover:text-navy'}">${t.label}</button>
+            `).join('')}
+          </div>
+
+          <div>${tabBody}</div>
+        </div>
+      `;
+    }
+
+    // Tab 1: App Farol (Entre-Sessões)
+    function renderTabFarol(p) {
+      return `
+        <div class="space-y-5">
+          <!-- RPDs -->
+          <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-navy">RPDs Recebidos (${(p.rpds || []).length})</h3>
+            ${!(p.rpds || []).length ? '<p class="text-xs text-muted">Nenhum RPD registrado pelo paciente.</p>' : (p.rpds || []).map(r => `
+              <div class="p-4 rounded-xl border border-line bg-canvas/50 space-y-2 text-xs">
+                <div class="flex flex-wrap justify-between gap-2">
+                  <span class="font-semibold text-muted">${fmtDateTime(r.date)}</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${Object.keys(r.emotions || {}).map(e => {
+                      const b = r.emotions[e], a = r.reEmotions?.[e] ?? b, d = b - a;
+                      return `<span class="px-2 py-0.5 rounded font-semibold ${d > 0 ? 'bg-emerald-50 text-ok' : 'bg-navy-soft text-navy'}">${esc(e)}: ${b}%→${a}%</span>`;
+                    }).join('')}
+                  </div>
+                </div>
+                <div><strong>Situação:</strong> ${esc(r.situation)}</div>
+                <div><strong>Pensamento (${r.belief}%):</strong> <em>"${esc(r.thought)}"</em></div>
+                <div><strong>Alternativo:</strong> ${esc(r.alternative)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Sono -->
+          <div class="bg-white rounded-2xl border border-line p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-navy mb-3">Diário de Sono (${(p.sleepLogs || []).length})</h3>
+            ${renderSleepChart(p.sleepLogs)}
+          </div>
+
+          <!-- Cartões + Plano de Ação -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-navy">Cartões de Enfrentamento</h3>
+              <form onsubmit="psyAddCard(event, '${p.code}')" class="space-y-2">
+                <input id="psy-card-t" type="text" required placeholder="Título do cartão" class="w-full px-3 py-2 rounded-xl border border-line text-xs" />
+                <textarea id="psy-card-c" rows="2" required placeholder="Mensagem de apoio..." class="w-full px-3 py-2 rounded-xl border border-line text-xs"></textarea>
+                <button type="submit" class="w-full py-2 bg-navy text-white text-xs font-semibold rounded-xl">Adicionar Cartão</button>
+              </form>
+              <div class="space-y-2 pt-2 border-t border-line">
+                ${(p.copingCards || []).map(c => `
+                  <div class="flex justify-between items-start gap-2 bg-canvas p-3 rounded-xl text-xs">
+                    <div><div class="font-bold text-ink">${esc(c.title)}</div><div class="text-muted">${esc(c.content)}</div></div>
+                    <button onclick="psyDelCard('${p.code}', '${c.id}')" class="text-muted hover:text-danger"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-navy">Plano de Ação Semanal</h3>
+              <form onsubmit="psyAddTask(event, '${p.code}')" class="flex gap-2">
+                <input id="psy-task-t" type="text" required placeholder="Nova tarefa da semana..." class="flex-1 px-3 py-2 rounded-xl border border-line text-xs" />
+                <button type="submit" class="px-4 py-2 bg-navy text-white text-xs font-semibold rounded-xl">Adicionar</button>
+              </form>
+              <div class="space-y-2 pt-2 border-t border-line">
+                ${(p.actionPlan || []).map(t => `
+                  <div class="flex justify-between items-center gap-2 bg-canvas p-3 rounded-xl text-xs">
+                    <label class="flex items-center gap-2 cursor-pointer flex-1">
+                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="psyToggleTask('${p.code}', '${t.id}')" class="accent-[#1E7A56]" />
+                      <span class="${t.done ? 'line-through text-muted' : 'text-ink'}">${esc(t.title)}</span>
+                    </label>
+                    <button onclick="psyDelTask('${p.code}', '${t.id}')" class="text-muted hover:text-danger"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab 2: Evolução (4 Blocos - CFP 06/2019, sem áudio)
+    function renderTabEvolutions(c) {
+      const evs = c.evolutions || [];
+      const latestHook = evs[0]?.proximosPassos;
+      return `
+        <div class="space-y-5">
+          ${latestHook ? `
+            <div class="bg-wine-soft border border-wine/25 rounded-2xl p-4 flex items-start gap-3">
+              <i data-lucide="pin" class="w-5 h-5 text-wine shrink-0 mt-0.5"></i>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-wine">Gancho da Última Sessão (Preparo 30s)</div>
+                <p class="text-sm text-ink mt-1">${esc(latestHook)}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          <form onsubmit="handleAddEvolution(event, '${c.code}')" class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-navy">Nova Evolução Clínica (4 Blocos — CFP nº 06/2019)</h3>
+              <span class="text-[11px] text-muted">Registro rápido pós-sessão</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">1. Relato do atendido</label>
+                <textarea id="ev-relato" rows="2" required placeholder="Temas trazidos e queixas relatadas pelo paciente..." class="w-full p-3 rounded-xl border border-line text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">2. Observação clínica</label>
+                <textarea id="ev-obs" rows="2" required placeholder="Humor, afeto, sinais observados, adesão ao Farol..." class="w-full p-3 rounded-xl border border-line text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">3. Intervenção realizada (TCC)</label>
+                <textarea id="ev-int" rows="2" required placeholder="Técnicas aplicadas em sessão..." class="w-full p-3 rounded-xl border border-line text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">4. Próximos passos / Gancho</label>
+                <textarea id="ev-prox" rows="2" required placeholder="O que retomar no início da próxima sessão..." class="w-full p-3 rounded-xl border border-line text-xs"></textarea>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2.5 bg-navy hover:bg-navy-dark text-white text-xs font-semibold rounded-xl">Salvar Evolução</button>
+            </div>
+          </form>
+
+          <div class="space-y-3">
+            ${evs.map(e => `
+              <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-2 text-xs">
+                <div class="flex justify-between items-center border-b border-line pb-2">
+                  <span class="font-bold text-navy">${fmtDateTime(e.date)}</span>
+                  <button onclick="deleteEvolution('${c.code}', '${e.id}')" class="text-muted hover:text-danger"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+                <div><strong>Relato:</strong> ${esc(e.relato)}</div>
+                <div><strong>Observação:</strong> ${esc(e.observacao)}</div>
+                <div><strong>Intervenção (TCC):</strong> ${esc(e.intervencao)}</div>
+                <div class="bg-navy-soft/60 p-2.5 rounded-lg"><strong>Próximos passos:</strong> ${esc(e.proximosPassos)}</div>
+              </div>
+            `).join('') || '<p class="text-xs text-muted text-center py-4">Nenhuma evolução registrada ainda.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab 3: Ficha & Anamnese
+    function renderTabAnamnesis(c) {
+      const a = c.anamnesis || {};
+      return `
+        <form onsubmit="handleSaveAnamnesis(event, '${c.code}')" class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-ink mb-1">Nome Completo</label><input id="an-name" type="text" value="${esc(c.fullName || '')}" required class="w-full px-3.5 py-2 rounded-xl border border-line text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-ink mb-1">WhatsApp</label><input id="an-phone" type="text" value="${esc(c.phone || '')}" class="w-full px-3.5 py-2 rounded-xl border border-line text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-ink mb-1">Contato de Emergência</label><input id="an-emerg" type="text" value="${esc(c.emergencyContact || '')}" class="w-full px-3.5 py-2 rounded-xl border border-line text-sm" /></div>
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1">Modalidade</label>
+              <select id="an-mod" class="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+                ${['Presencial', 'Online', 'Híbrido'].map(m => `<option value="${m}" ${c.modality === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+            <input id="an-contract" type="checkbox" ${c.contractSigned ? 'checked' : ''} class="accent-[#132B4F] w-4 h-4 rounded" /> Contrato Terapêutico Unificado Assinado
+          </label>
+
+          <div class="space-y-3 pt-2 border-t border-line">
+            <div><label class="block text-xs font-semibold text-ink mb-1">Queixa Principal</label><textarea id="an-chief" rows="2" class="w-full p-3 rounded-xl border border-line text-xs">${esc(a.chiefComplaint || '')}</textarea></div>
+            <div><label class="block text-xs font-semibold text-ink mb-1">Formulação / Hipóteses TCC</label><textarea id="an-hyp" rows="2" class="w-full p-3 rounded-xl border border-line text-xs">${esc(a.cbtHypotheses || '')}</textarea></div>
+            <div><label class="block text-xs font-semibold text-ink mb-1">Objetivos Terapêuticos</label><textarea id="an-goals" rows="2" class="w-full p-3 rounded-xl border border-line text-xs">${esc(a.goals || '')}</textarea></div>
+            <div class="bg-navy-soft/70 p-4 rounded-2xl border border-navy/15">
+              <label class="flex items-center gap-1.5 text-xs font-bold text-navy mb-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Notas Clínicas Privadas (sigiloso — invisível ao paciente)</label>
+              <textarea id="an-private" rows="3" class="w-full p-3 rounded-xl border border-line bg-white text-xs">${esc(c.privateNotes || '')}</textarea>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 bg-navy hover:bg-navy-dark text-white text-xs font-semibold rounded-xl">Salvar Ficha</button>
+          </div>
+        </form>
+      `;
+    }
+
+    // Tab 4: Pacote & Agenda
+    function renderTabPackage(c) {
+      const used = Number(c.packageUsed || 0);
+      const total = Number(c.packageTotal || 4);
+      const pct = c.planType === 'Pacote Mensal' ? Math.min(100, Math.round((used / total) * 100)) : 0;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <form onsubmit="handleSavePackage(event, '${c.code}')" class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-navy">Agenda & Plano Financeiro</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold text-ink mb-1">Próxima Sessão (Data)</label><input id="pkg-date" type="date" value="${esc(c.nextSessionDate || '')}" class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+              <div><label class="block text-xs font-semibold text-ink mb-1">Horário</label><input id="pkg-time" type="time" value="${esc(c.nextSessionTime || '')}" class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">Formato</label>
+                <select id="pkg-type" class="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+                  <option value="Avulso" ${c.planType !== 'Pacote Mensal' ? 'selected' : ''}>Avulso</option>
+                  <option value="Pacote Mensal" ${c.planType === 'Pacote Mensal' ? 'selected' : ''}>Pacote Mensal</option>
+                </select>
+              </div>
+              <div><label class="block text-xs font-semibold text-ink mb-1">Valor (R$)</label><input id="pkg-val" type="number" step="0.01" value="${esc(c.sessionValue || 160)}" class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold text-ink mb-1">Total Sessões (Pacote)</label><input id="pkg-total" type="number" min="1" max="12" value="${total}" class="w-full px-3 py-2 rounded-xl border border-line text-sm" /></div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">Status Pagamento</label>
+                <select id="pkg-status" class="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+                  <option value="Pago" ${c.paymentStatus === 'Pago' ? 'selected' : ''}>Pago</option>
+                  <option value="Pendente" ${c.paymentStatus !== 'Pago' ? 'selected' : ''}>Pendente</option>
+                </select>
+              </div>
+            </div>
+            ${c.planType === 'Pacote Mensal' ? `
+              <div class="bg-navy-soft/60 p-4 rounded-xl space-y-2">
+                <div class="flex justify-between text-xs font-bold text-navy"><span>Contador do Pacote</span><span>${used} de ${total} sessões</span></div>
+                <div class="w-full h-2.5 bg-white rounded-full overflow-hidden"><div class="h-full bg-wine rounded-full" style="width:${pct}%"></div></div>
+                <div class="flex gap-2 pt-1">
+                  <button type="button" onclick="incrementSession('${c.code}')" class="flex-1 py-1.5 bg-navy text-white text-xs font-semibold rounded-lg">+1 Sessão Realizada</button>
+                  <button type="button" onclick="resetPackage('${c.code}')" class="flex-1 py-1.5 bg-white border border-line text-navy text-xs font-semibold rounded-lg">Renovar Pacote</button>
+                </div>
+              </div>
+            ` : ''}
+            <button type="submit" class="w-full py-2.5 bg-navy hover:bg-navy-dark text-white text-xs font-semibold rounded-xl">Salvar Alterações</button>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-navy">Histórico de Pagamentos</h3>
+              <button onclick="openNewPaymentModal('${c.code}')" class="px-3 py-1.5 bg-wine text-white text-xs font-semibold rounded-xl">+ Lançar</button>
+            </div>
+            <div class="space-y-2">
+              ${(c.payments || []).map(pm => `
+                <div class="p-3 rounded-xl border border-line flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-bold text-ink">${esc(pm.description)} • ${fmtMoney(pm.amount)}</div>
+                    <div class="text-muted">${fmtDateOnly(pm.date)} • ${esc(pm.method)}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="togglePaymentStatus('${c.code}', '${pm.id}')" class="px-2 py-1 rounded-lg font-semibold ${pm.status === 'Pago' ? 'bg-emerald-50 text-ok' : 'bg-amber-50 text-warn'}">${esc(pm.status)}</button>
+                    <label class="flex items-center gap-1 text-[10px] text-muted cursor-pointer" title="Receita Saúde">
+                      <input type="checkbox" ${pm.receitaSaude ? 'checked' : ''} onchange="toggleReceitaSaude('${c.code}', '${pm.id}')" class="accent-[#1E7A56]" /> RS
+                    </label>
+                  </div>
+                </div>
+              `).join('') || '<p class="text-xs text-muted">Nenhum pagamento registrado.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab 5: WhatsApp & Acesso
+    function renderTabWhatsApp(p, c) {
+      const directUrl = `${window.location.origin}${window.location.pathname}?p=${encodeURIComponent(p.code)}`;
+      const firstName = (c.fullName || p.displayName || '').split(' ')[0];
+      const nextDateStr = c.nextSessionDate ? `${fmtDateOnly(c.nextSessionDate)} às ${c.nextSessionTime || '--:--'}` : '[data e horário]';
+
+      const templates = [
+        {
+          title: '1. Boas-vindas e Enquadre Inicial',
+          text: `Olá, ${firstName}! Seja muito bem-vindo(a) ao nosso espaço de psicoterapia.\n\nPrincipais combinados do atendimento:\n• Duração: até 50 minutos.\n• Valores: Entrevista inicial R$ 150,00 | Sessão avulsa R$ 160,00 (ou pacote mensal combinado), via Pix, débito ou crédito.\n• Desmarcações: aviso com no mínimo 24h de antecedência para reorganização sem cobrança.\n• Sigilo profissional garantido (Código de Ética do Psicólogo).\n\nQualquer dúvida antes do nosso encontro, estou à disposição!\n${PROF.name}\nPsicólogo Clínico — ${PROF.crp}`
+        },
+        {
+          title: '2. Confirmação de Sessão (24h–30h antes)',
+          text: `Olá, ${firstName}! Passando para confirmar nossa sessão (${c.modality || 'Presencial'}) agendada para ${nextDateStr}.\n\nLembrando que, caso precise remarcar, peço que me avise com pelo menos 24h de antecedência. Tudo certo para o nosso encontro?\n\nUm abraço,\n${PROF.shortName} — ${PROF.crp}`
+        },
+        {
+          title: '3. Convite e Acesso ao App Farol',
+          text: `Olá, ${firstName}! Segue o link exclusivo do seu aplicativo Farol para nossos registros entre sessões:\n\n🔗 ${directUrl}\n🔑 Código: ${p.code}\n🔒 PIN: ${p.pin}\n\nQualquer dúvida, revisamos juntos na próxima sessão!\n${PROF.shortName} — ${PROF.crp}`
+        },
+        {
+          title: '4. Lembrete Gentil de Renovação / Pagamento',
+          text: `Olá, ${firstName}! Tudo bem? Passando apenas para lembrar gentilmente sobre o acerto/renovação do nosso acompanhamento (${c.planType === 'Pacote Mensal' ? 'Pacote Mensal' : 'Sessão Avulsa'} — ${fmtMoney(c.sessionValue || 160)}).\n\nAssim que realizar o pagamento, pode me enviar o comprovante por aqui para emissão do recibo no Receita Saúde.\n\nObrigado!\n${PROF.shortName} — ${PROF.crp}`
+        }
+      ];
+
+      const mods = [
+        { key: 'rpd', label: 'RPD Guiado' },
+        { key: 'sleep', label: 'Diário de Sono' },
+        { key: 'coping', label: 'Enfrentamento' },
+        { key: 'plan', label: 'Plano de Ação' }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-navy">Link Direto & PIN do Paciente</h3>
+              <div class="text-xs bg-navy-soft p-3 rounded-xl font-mono break-all text-navy">${esc(directUrl)}</div>
+              <div class="flex gap-2">
+                <button onclick="copyDirectUrl('${p.code}')" class="flex-1 py-2 bg-navy text-white text-xs font-semibold rounded-xl">Copiar Link Direto</button>
+                <div class="flex items-center gap-1.5 bg-canvas border border-line rounded-xl px-2.5">
+                  <span class="text-xs text-muted">PIN:</span>
+                  <input id="edit-pin-input" type="text" maxlength="4" value="${esc(p.pin || '')}" class="w-12 text-xs font-bold text-navy bg-transparent focus:outline-none" />
+                  <button onclick="updatePatientPin('${p.code}')" class="text-xs font-bold text-wine">Salvar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-line p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-navy mb-3">Módulos Ativos no Farol</h3>
+              <div class="grid grid-cols-2 gap-2">
+                ${mods.map(m => {
+                  const on = !!p.modules?.[m.key];
+                  return `
+                    <button onclick="psyToggleModule('${p.code}', '${m.key}')" class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold ${on ? 'bg-navy-soft border-navy/30 text-navy' : 'bg-canvas border-line text-muted'}">
+                      <span>${m.label}</span>
+                      <span class="w-2.5 h-2.5 rounded-full ${on ? 'bg-ok' : 'bg-slate-300'}"></span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${templates.map((t, idx) => `
+              <div class="bg-white rounded-2xl border border-line p-4 shadow-sm flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-navy mb-2">${t.title}</div>
+                  <pre id="wa-tpl-${idx}" class="text-xs text-muted whitespace-pre-wrap font-sans bg-canvas p-3 rounded-xl border border-line">${esc(t.text)}</pre>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="copyWaTemplate(${idx})" class="flex-1 py-2 bg-navy-soft text-navy text-xs font-semibold rounded-xl">Copiar Texto</button>
+                  <button onclick="sendWaTemplate('${esc(c.phone || '')}', ${idx})" class="flex-1 py-2 bg-ok text-white text-xs font-semibold rounded-xl">Abrir WhatsApp</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-rose-50/70 border border-danger/20 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-danger">Zona de Perigo</div>
+              <div class="text-xs text-muted">Exclui permanentemente o acesso do paciente e seu prontuário.</div>
+            </div>
+            <button onclick="confirmDeletePatient('${p.code}')" class="px-4 py-2 bg-danger text-white text-xs font-semibold rounded-xl">Excluir Paciente</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab 6: Exportar / PDF
+    function renderTabPdf(p, c) {
+      const o = state.pdfOpts;
+      return `
+        <div class="bg-white rounded-2xl border border-line p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+            <div>
+              <h3 class="text-base font-bold text-navy">Construtor de Resumo Clínico (PDF / Impressão)</h3>
+              <p class="text-xs text-muted">Escolha quais seções incluir no papel timbrado oficial.</p>
+            </div>
+            <button onclick="triggerPrintPdf('${p.code}')" class="px-5 py-2.5 bg-wine hover:bg-wine-dark text-white text-xs font-semibold rounded-xl flex items-center gap-2">
+              <i data-lucide="printer" class="w-4 h-4"></i> Imprimir / Salvar PDF
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-xs font-semibold text-ink">
+            ${[
+              { k: 'rpds', l: 'RPDs' },
+              { k: 'sleep', l: 'Diário de Sono' },
+              { k: 'plan', l: 'Plano de Ação' },
+              { k: 'evolutions', l: 'Evoluções Clínicas (Sigiloso)' },
+              { k: 'privateNotes', l: 'Notas Privadas (Sigiloso)' }
+            ].map(item => `
+              <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-line bg-canvas cursor-pointer">
+                <input type="checkbox" ${o[item.k] ? 'checked' : ''} onchange="togglePdfOpt('${item.k}', this.checked)" class="accent-[#132B4F]" />
+                <span>${item.l}</span>
+              </label>
+            `).join('')}
+          </div>
+
+          <!-- Visual Preview -->
+          <div class="border border-line rounded-2xl p-6 bg-white">
+            ${buildPrintHtml(p, c)}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildPrintHtml(p, c) {
+      const o = state.pdfOpts;
+      return `
+        <div class="space-y-5 text-ink">
+          <div class="flex items-center justify-between border-b-2 border-navy pb-4">
+            <div class="flex items-center gap-3">
+              ${getLogoSvg('w-12 h-12')}
+              <div>
+                <div class="text-sm font-extrabold text-navy">${PROF.name}</div>
+                <div class="text-xs text-wine font-semibold">Psicólogo Clínico • ${PROF.crp} • ${PROF.city}</div>
+              </div>
+            </div>
+            <div class="text-right text-xs text-muted">
+              <div class="font-bold text-navy">Resumo Clínico — Farol</div>
+              <div>Emitido em ${new Date().toLocaleDateString('pt-BR')}</div>
+            </div>
+          </div>
+
+          <div class="text-xs bg-navy-soft/60 p-3 rounded-xl">
+            <strong>Paciente:</strong> ${esc(c.fullName || p.displayName)} (${esc(p.code)}) • <strong>Modalidade:</strong> ${esc(c.modality || 'Presencial')}
+          </div>
+
+          ${o.rpds ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Registros de Pensamento Disfuncional (${(p.rpds || []).length})</h4>
+              ${(p.rpds || []).map(r => `
+                <div class="border border-line rounded-xl p-3 mb-2 text-xs space-y-1">
+                  <div class="text-muted font-semibold">${fmtDateTime(r.date)}</div>
+                  <div><strong>Situação:</strong> ${esc(r.situation)}</div>
+                  <div><strong>Pensamento (${r.belief}%):</strong> "${esc(r.thought)}"</div>
+                  <div><strong>Alternativo:</strong> ${esc(r.alternative)}</div>
+                </div>
+              `).join('') || '<p class="text-xs text-muted">Sem registros.</p>'}
+            </div>
+          ` : ''}
+
+          ${o.sleep ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Diário de Sono</h4>
+              ${(p.sleepLogs || []).slice(0, 7).map(s => `<div class="text-xs py-1 border-b border-line">${fmtDateOnly(s.date)}: <strong>${s.duration}h</strong> (Qualidade ${s.quality}/5)</div>`).join('') || '<p class="text-xs text-muted">Sem registros.</p>'}
+            </div>
+          ` : ''}
+
+          ${o.plan ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Plano de Ação Semanal</h4>
+              ${(p.actionPlan || []).map(t => `<div class="text-xs py-1">${t.done ? '[Concluído]' : '[Pendente]'} ${esc(t.title)}</div>`).join('') || '<p class="text-xs text-muted">Sem tarefas.</p>'}
+            </div>
+          ` : ''}
+
+          ${o.evolutions ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-wine mb-2">Evoluções Clínicas</h4>
+              ${(c.evolutions || []).map(e => `
+                <div class="border border-line rounded-xl p-3 mb-2 text-xs space-y-1">
+                  <div class="font-bold">${fmtDateTime(e.date)}</div>
+                  <div><strong>Relato:</strong> ${esc(e.relato)}</div>
+                  <div><strong>Observação:</strong> ${esc(e.observacao)}</div>
+                  <div><strong>Intervenção:</strong> ${esc(e.intervencao)}</div>
+                  <div><strong>Próximos passos:</strong> ${esc(e.proximosPassos)}</div>
+                </div>
+              `).join('') || '<p class="text-xs text-muted">Sem evoluções.</p>'}
+            </div>
+          ` : ''}
+
+          ${o.privateNotes && c.privateNotes ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-wine mb-1">Notas Clínicas Privadas</h4>
+              <p class="text-xs whitespace-pre-wrap">${esc(c.privateNotes)}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // --- 10.4 FINANCEIRO ---
+    window.setFinanceFilter = function(f) { state.financeFilter = f; renderApp(); };
+
+    function renderPsyFinance() {
+      const all = getAllPayments();
+      const received = all.filter(p => p.status === 'Pago').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const pending = all.filter(p => p.status !== 'Pago').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const pendingRS = all.filter(p => p.status === 'Pago' && !p.receitaSaude).length;
+
+      const filtered = all.filter(pm => {
+        if (state.financeFilter === 'Pago') return pm.status === 'Pago';
+        if (state.financeFilter === 'Pendente') return pm.status !== 'Pago';
+        if (state.financeFilter === 'receita') return !pm.receitaSaude;
+        return true;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h1 class="text-2xl font-extrabold text-navy">Financeiro</h1><p class="text-sm text-muted">Controle de recebimentos, pacotes e Receita Saúde</p></div>
+            <button onclick="openNewPaymentModal()" class="px-4 py-2.5 bg-wine hover:bg-wine-dark text-white text-sm font-semibold rounded-xl flex items-center gap-2">
+              <i data-lucide="plus" class="w-4 h-4"></i> Novo Lançamento
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl border border-line p-4"><div class="text-xs text-muted">Recebido</div><div class="text-xl font-extrabold text-ok mt-1">${fmtMoney(received)}</div></div>
+            <div class="bg-white rounded-2xl border border-line p-4"><div class="text-xs text-muted">Pendente</div><div class="text-xl font-extrabold text-warn mt-1">${fmtMoney(pending)}</div></div>
+            <div class="bg-white rounded-2xl border border-line p-4"><div class="text-xs text-muted">Lançamentos</div><div class="text-xl font-extrabold text-navy mt-1">${all.length}</div></div>
+            <div class="bg-white rounded-2xl border border-line p-4"><div class="text-xs text-muted">Falta Receita Saúde</div><div class="text-xl font-extrabold text-wine mt-1">${pendingRS}</div></div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+              { id: 'all', label: 'Todos' },
+              { id: 'Pago', label: 'Pagos' },
+              { id: 'Pendente', label: 'Pendentes' },
+              { id: 'receita', label: 'Falta Receita Saúde' }
+            ].map(f => `<button onclick="setFinanceFilter('${f.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold ${state.financeFilter === f.id ? 'bg-navy text-white' : 'bg-white border border-line text-muted'}">${f.label}</button>`).join('')}
+          </div>
+
+          <div class="bg-white rounded-3xl border border-line shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-navy-soft/70 text-navy uppercase text-[10px]">
+                <tr>
+                  <th class="px-4 py-3">Data</th>
+                  <th class="px-4 py-3">Paciente</th>
+                  <th class="px-4 py-3">Descrição</th>
+                  <th class="px-4 py-3">Valor</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3">Receita Saúde</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                ${filtered.map(pm => `
+                  <tr class="hover:bg-canvas/60">
+                    <td class="px-4 py-3 whitespace-nowrap">${fmtDateOnly(pm.date)}</td>
+                    <td class="px-4 py-3 font-semibold text-navy cursor-pointer" onclick="openPatientDetail('${pm.code}')">${esc(pm.patientName)}</td>
+                    <td class="px-4 py-3">${esc(pm.description)} <span class="text-muted">(${esc(pm.method)})</span></td>
+                    <td class="px-4 py-3 font-bold">${fmtMoney(pm.amount)}</td>
+                    <td class="px-4 py-3">
+                      <button onclick="togglePaymentStatus('${pm.code}', '${pm.id}')" class="px-2.5 py-1 rounded-full font-semibold ${pm.status === 'Pago' ? 'bg-emerald-50 text-ok' : 'bg-amber-50 text-warn'}">${esc(pm.status)}</button>
+                    </td>
+                    <td class="px-4 py-3">
+                      <button onclick="toggleReceitaSaude('${pm.code}', '${pm.id}')" class="px-2.5 py-1 rounded-lg font-semibold border ${pm.receitaSaude ? 'bg-emerald-50 text-ok border-emerald-200' : 'bg-canvas text-muted border-line'}">${pm.receitaSaude ? 'Lançado ✓' : 'Pendente'}</button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6" class="px-4 py-8 text-center text-muted">Nenhum lançamento encontrado.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 10.5 CONFIGURAÇÕES ---
+    function renderPsySettings() {
+      return `
+        <div class="space-y-6 max-w-3xl">
+          <div><h1 class="text-2xl font-extrabold text-navy">Configurações</h1><p class="text-sm text-muted">Conexão Firebase, dados profissionais e regras de segurança</p></div>
+
+          <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3 text-sm">
+            <div class="flex items-center justify-between border-b border-line pb-3">
+              <span class="font-bold text-navy">Projeto Firebase</span>
+              <span class="font-mono text-xs bg-navy-soft text-navy px-2.5 py-1 rounded-lg">${firebaseConfig.projectId}</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-line pb-3">
+              <span class="font-bold text-navy">Sessão Atual</span>
+              <span class="text-xs font-semibold ${state.demoMode ? 'text-warn' : 'text-ok'}">${state.demoMode ? 'Modo Demonstração (local)' : esc(state.firebaseUser?.email || 'Autenticado')}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-navy">Profissional</span>
+              <span class="text-xs text-muted">${PROF.name} • ${PROF.crp} • ${PROF.city}</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-navy">Regras de Segurança do Firestore (LGPD)</h3>
+              <button onclick="copyFirestoreRules()" class="px-3 py-1.5 bg-navy text-white text-xs font-semibold rounded-xl">Copiar Regras</button>
+            </div>
+            <pre class="bg-navy-dark text-white/90 text-xs p-4 rounded-2xl overflow-x-auto">${esc(FIRESTORE_RULES_SNIPPET)}</pre>
+          </div>
+
+          <button onclick="logoutPsychologist()" class="px-5 py-2.5 bg-danger text-white text-xs font-semibold rounded-xl">Sair da Conta</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. PSYCHOLOGIST ACTIONS & HANDLERS
+    // =========================================================================
+    window.copyFirestoreRules = () => copyText(FIRESTORE_RULES_SNIPPET, 'Regras do Firestore copiadas!');
+    window.retryFirebaseLoad = () => loadAllForPsychologist();
+
+    window.openNewPatientModal = function() {
+      document.getElementById('np-fullname').value = '';
+      document.getElementById('np-display').value = '';
+      document.getElementById('np-code').value = 'P' + String(getAllCodes().length + 1).padStart(2, '0');
+      document.getElementById('np-pin').value = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('np-phone').value = '';
+      document.getElementById('np-emergency').value = '';
+      document.getElementById('np-plantype').value = 'Avulso';
+      document.getElementById('np-value').value = '160';
+      document.getElementById('np-pkg-wrap').classList.add('hidden');
+      document.getElementById('modal-new-patient').classList.remove('hidden');
+      refreshIcons();
+    };
+
+    window.suggestCodeFromName = function() {
+      const n = document.getElementById('np-fullname').value.trim();
+      const parts = n.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        const ini = (parts[0][0] + parts[1][0]).toUpperCase();
+        document.getElementById('np-display').value = `${parts[0][0].toUpperCase()}.${parts[1][0].toUpperCase()}.`;
+        document.getElementById('np-code').value = ini + String(getAllCodes().length + 1).padStart(2, '0');
+      }
+    };
+
+    window.toggleNewPatientPkgFields = function() {
+      const isPkg = document.getElementById('np-plantype').value === 'Pacote Mensal';
+      document.getElementById('np-pkg-wrap').classList.toggle('hidden', !isPkg);
+      document.getElementById('np-value').value = isPkg ? '560' : '160';
+    };
+
+    window.handleCreatePatient = async function(e) {
+      e.preventDefault();
+      const code = document.getElementById('np-code').value.trim().toUpperCase();
+      if (state.patientsMap[code] || state.clinicalMap[code]) {
+        showToast('Este código já está em uso.', 'error');
+        return;
+      }
+      const patientDoc = {
+        code,
+        pin: document.getElementById('np-pin').value.trim(),
+        displayName: document.getElementById('np-display').value.trim(),
+        modules: {
+          rpd: document.getElementById('np-mod-rpd').checked,
+          sleep: document.getElementById('np-mod-sleep').checked,
+          coping: document.getElementById('np-mod-coping').checked,
+          plan: document.getElementById('np-mod-plan').checked
+        },
+        rpds: [], sleepLogs: [], copingCards: [], actionPlan: []
+      };
+      const clinicalDoc = {
+        code,
+        fullName: document.getElementById('np-fullname').value.trim(),
+        phone: document.getElementById('np-phone').value.trim(),
+        emergencyContact: document.getElementById('np-emergency').value.trim(),
+        modality: document.getElementById('np-modality').value,
+        contractSigned: false,
+        planType: document.getElementById('np-plantype').value,
+        sessionValue: Number(document.getElementById('np-value').value || 160),
+        packageTotal: Number(document.getElementById('np-pkgtotal').value || 4),
+        packageUsed: 0,
+        paymentStatus: 'Pendente',
+        nextSessionDate: '',
+        nextSessionTime: '',
+        anamnesis: { chiefComplaint: '', cbtHypotheses: '', goals: '', summary: '' },
+        privateNotes: '',
+        evolutions: [],
+        payments: []
+      };
+
+      const ok1 = await savePatientDoc(code, patientDoc);
+      const ok2 = await saveClinicalDoc(code, clinicalDoc);
+      if (ok1 && ok2) {
+        closeModal('modal-new-patient');
+        showToast(`Paciente cadastrado! Código: ${code}`);
+        openPatientDetail(code);
+      }
+    };
+
+    window.psyAddCard = async function(e, code) {
+      e.preventDefault();
+      const p = state.patientsMap[code];
+      const title = document.getElementById('psy-card-t').value.trim();
+      const content = document.getElementById('psy-card-c').value.trim();
+      await savePatientDoc(code, { ...p, copingCards: [{ id: uid('cc'), title, content, author: 'therapist' }, ...(p.copingCards || [])] });
+      showToast('Cartão prescrito!');
+    };
+    window.psyDelCard = async function(code, id) {
+      const p = state.patientsMap[code];
+      await savePatientDoc(code, { ...p, copingCards: (p.copingCards || []).filter(x => x.id !== id) });
+    };
+    window.psyAddTask = async function(e, code) {
+      e.preventDefault();
+      const p = state.patientsMap[code];
+      const title = document.getElementById('psy-task-t').value.trim();
+      await savePatientDoc(code, { ...p, actionPlan: [...(p.actionPlan || []), { id: uid('ap'), title, done: false }] });
+      showToast('Tarefa adicionada!');
+    };
+    window.psyToggleTask = async function(code, id) {
+      const p = state.patientsMap[code];
+      await savePatientDoc(code, { ...p, actionPlan: (p.actionPlan || []).map(x => x.id === id ? { ...x, done: !x.done } : x) });
+    };
+    window.psyDelTask = async function(code, id) {
+      const p = state.patientsMap[code];
+      await savePatientDoc(code, { ...p, actionPlan: (p.actionPlan || []).filter(x => x.id !== id) });
+    };
+
+    window.handleAddEvolution = async function(e, code) {
+      e.preventDefault();
+      const c = state.clinicalMap[code];
+      const ev = {
+        id: uid('ev'),
+        date: new Date().toISOString(),
+        relato: document.getElementById('ev-relato').value.trim(),
+        observacao: document.getElementById('ev-obs').value.trim(),
+        intervencao: document.getElementById('ev-int').value.trim(),
+        proximosPassos: document.getElementById('ev-prox').value.trim()
+      };
+      await saveClinicalDoc(code, { ...c, evolutions: [ev, ...(c.evolutions || [])] });
+      showToast('Evolução salva!');
+    };
+    window.deleteEvolution = function(code, id) {
+      askConfirm('Excluir Evolução', 'Deseja remover este registro de evolução clínica?', async () => {
+        const c = state.clinicalMap[code];
+        await saveClinicalDoc(code, { ...c, evolutions: (c.evolutions || []).filter(x => x.id !== id) });
+        showToast('Evolução removida.');
+      });
+    };
+
+    window.handleSaveAnamnesis = async function(e, code) {
+      e.preventDefault();
+      const c = state.clinicalMap[code];
+      await saveClinicalDoc(code, {
+        ...c,
+        fullName: document.getElementById('an-name').value.trim(),
+        phone: document.getElementById('an-phone').value.trim(),
+        emergencyContact: document.getElementById('an-emerg').value.trim(),
+        modality: document.getElementById('an-mod').value,
+        contractSigned: document.getElementById('an-contract').checked,
+        anamnesis: {
+          chiefComplaint: document.getElementById('an-chief').value.trim(),
+          cbtHypotheses: document.getElementById('an-hyp').value.trim(),
+          goals: document.getElementById('an-goals').value.trim(),
+          summary: c.anamnesis?.summary || ''
+        },
+        privateNotes: document.getElementById('an-private').value.trim()
+      });
+      showToast('Ficha atualizada!');
+    };
+
+    window.handleSavePackage = async function(e, code) {
+      e.preventDefault();
+      const c = state.clinicalMap[code];
+      await saveClinicalDoc(code, {
+        ...c,
+        nextSessionDate: document.getElementById('pkg-date').value,
+        nextSessionTime: document.getElementById('pkg-time').value,
+        planType: document.getElementById('pkg-type').value,
+        sessionValue: Number(document.getElementById('pkg-val').value || 160),
+        packageTotal: Number(document.getElementById('pkg-total').value || 4),
+        paymentStatus: document.getElementById('pkg-status').value
+      });
+      showToast('Agenda e plano atualizados!');
+    };
+
+    window.incrementSession = async function(code) {
+      const c = state.clinicalMap[code];
+      if (!c) return;
+      const used = Number(c.packageUsed || 0) + 1;
+      await saveClinicalDoc(code, { ...c, packageUsed: used });
+      showToast(`Sessão registrada (${used}/${c.packageTotal || 4}).`);
+    };
+
+    window.resetPackage = async function(code) {
+      const c = state.clinicalMap[code];
+      await saveClinicalDoc(code, { ...c, packageUsed: 0, paymentStatus: 'Pendente' });
+      showToast('Pacote renovado (contador zerado).');
+    };
+
+    window.openNewPaymentModal = function(preselectCode = '') {
+      const sel = document.getElementById('pay-patient');
+      sel.innerHTML = getAllCodes().map(code => {
+        const c = state.clinicalMap[code];
+        return `<option value="${code}" ${code === preselectCode ? 'selected' : ''}>${esc(c?.fullName || code)} (${code})</option>`;
+      }).join('');
+      document.getElementById('pay-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('pay-desc').value = '';
+      document.getElementById('pay-amount').value = preselectCode ? (state.clinicalMap[preselectCode]?.sessionValue || 160) : 160;
+      document.getElementById('pay-receita').checked = false;
+      document.getElementById('modal-new-payment').classList.remove('hidden');
+      refreshIcons();
+    };
+
+    window.handleAddPayment = async function(e) {
+      e.preventDefault();
+      const code = document.getElementById('pay-patient').value;
+      const c = state.clinicalMap[code];
+      if (!c) return;
+      const pm = {
+        id: uid('pm'),
+        date: document.getElementById('pay-date').value,
+        description: document.getElementById('pay-desc').value.trim(),
+        amount: Number(document.getElementById('pay-amount').value || 0),
+        method: document.getElementById('pay-method').value,
+        status: document.getElementById('pay-status').value,
+        receitaSaude: document.getElementById('pay-receita').checked
+      };
+      await saveClinicalDoc(code, { ...c, paymentStatus: pm.status, payments: [pm, ...(c.payments || [])] });
+      closeModal('modal-new-payment');
+      showToast('Lançamento salvo!');
+    };
+
+    window.togglePaymentStatus = async function(code, pmId) {
+      const c = state.clinicalMap[code];
+      const updated = (c.payments || []).map(x => x.id === pmId ? { ...x, status: x.status === 'Pago' ? 'Pendente' : 'Pago' } : x);
+      await saveClinicalDoc(code, { ...c, payments: updated });
+    };
+
+    window.toggleReceitaSaude = async function(code, pmId) {
+      const c = state.clinicalMap[code];
+      const updated = (c.payments || []).map(x => x.id === pmId ? { ...x, receitaSaude: !x.receitaSaude } : x);
+      await saveClinicalDoc(code, { ...c, payments: updated });
+    };
+
+    window.psyToggleModule = async function(code, key) {
+      const p = state.patientsMap[code];
+      const mods = { ...(p.modules || {}), [key]: !p.modules?.[key] };
+      await savePatientDoc(code, { ...p, modules: mods });
+      showToast('Módulo atualizado!');
+    };
+
+    window.updatePatientPin = async function(code) {
+      const pin = document.getElementById('edit-pin-input').value.trim();
+      if (!/^\d{4}$/.test(pin)) { showToast('O PIN deve ter 4 dígitos.', 'error'); return; }
+      const p = state.patientsMap[code];
+      await savePatientDoc(code, { ...p, pin });
+      showToast('PIN atualizado!');
+    };
+
+    window.copyDirectUrl = function(code) {
+      copyText(`${window.location.origin}${window.location.pathname}?p=${encodeURIComponent(code)}`, 'Link direto copiado!');
+    };
+
+    window.copyWaTemplate = function(idx) {
+      const txt = document.getElementById(`wa-tpl-${idx}`)?.textContent || '';
+      copyText(txt, 'Mensagem copiada!');
+    };
+
+    window.sendWaTemplate = function(phone, idx) {
+      const txt = document.getElementById(`wa-tpl-${idx}`)?.textContent || '';
+      openWhatsApp(phone, txt);
+    };
+
+    window.sendQuickConfirm24h = function(code) {
+      const c = state.clinicalMap[code] || {};
+      const firstName = (c.fullName || code).split(' ')[0];
+      const dt = c.nextSessionDate ? `${fmtDateOnly(c.nextSessionDate)} às ${c.nextSessionTime || '--:--'}` : 'nosso próximo horário';
+      const msg = `Olá, ${firstName}! Passando para confirmar nossa sessão (${c.modality || 'Presencial'}) agendada para ${dt}. Lembrando da nossa política de aviso com 24h de antecedência caso precise remarcar. Tudo certo para o nosso encontro?\n\n${PROF.shortName} — ${PROF.crp}`;
+      openWhatsApp(c.phone, msg);
+    };
+
+    window.confirmDeletePatient = function(code) {
+      askConfirm('Excluir Paciente', `Tem certeza que deseja excluir permanentemente o paciente ${code} e todos os registros?`, async () => {
+        const ok = await removePatientCompletely(code);
+        if (ok) {
+          state.selectedCode = null;
+          showToast('Paciente excluído.');
+          renderApp();
+        }
+      });
+    };
+
+    window.togglePdfOpt = function(key, val) {
+      state.pdfOpts[key] = val;
+      renderApp();
+    };
+
+    window.triggerPrintPdf = function(code) {
+      const p = state.patientsMap[code];
+      const c = state.clinicalMap[code];
+      document.getElementById('print-area').innerHTML = buildPrintHtml(p, c);
+      window.print();
+    };
+
+    // Initial render
+    renderApp();
+  </script>
+</body>
+</html>
