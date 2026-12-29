@@ -1809,37 +1809,7 @@ service cloud.firestore {
                 `).join('')}
               </nav>
             </div>
-<div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-4">
-        <div>
-          <h3 class="text-sm font-bold text-navy">Backup e Exportação de Dados (LGPD / CFP)</h3>
-          <p class="text-xs text-muted mt-1">Salve cópias de segurança fora da nuvem em JSON (restauração completa), Excel ou Word.</p>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button type="button" onclick="farolBackupJSON()" class="px-4 py-2.5 bg-navy text-white text-xs font-semibold rounded-xl hover:opacity-90">
-            Baixar Backup (.json)
-          </button>
-
-          <label class="px-4 py-2.5 bg-slate-100 text-navy border border-line text-xs font-semibold rounded-xl text-center cursor-pointer hover:bg-slate-200">
-            Restaurar Backup (.json)
-            <input type="file" accept=".json,application/json" onchange="farolRestoreJSON(this)" class="hidden" />
-          </label>
-
-          <button type="button" onclick="farolExportExcel()" class="px-4 py-2.5 bg-emerald-700 text-white text-xs font-semibold rounded-xl hover:opacity-90">
-            Exportar Planilha (.xlsx)
-          </button>
-        </div>
-
-        <div class="pt-3 border-t border-line flex flex-col sm:flex-row gap-2 sm:items-center">
-          <select id="farol-docx-patient" onfocus="farolLoadPatientSelect()" class="flex-1 px-3 py-2 text-xs rounded-xl border border-line bg-white text-navy">
-            <option value="">Carregando pacientes...</option>
-          </select>
-          <button type="button" onclick="farolExportDocx()" class="px-4 py-2 bg-wine text-white text-xs font-semibold rounded-xl hover:opacity-90" style="background-color:#801643;">
-            Exportar Prontuário (.docx)
-          </button>
-        </div>
-
-        <p id="farol-export-status" class="text-xs text-muted hidden"></p>
       </div>
             <button onclick="logoutPsychologist()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white">
               <i data-lucide="log-out" class="w-4 h-4"></i> Sair da Conta
@@ -2672,7 +2642,38 @@ service cloud.firestore {
             </div>
           </div>
 
+<div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-sm font-bold text-navy">Backup e Exportação de Dados (LGPD / CFP)</h3>
+          <p class="text-xs text-muted mt-1">Salve cópias de segurança fora da nuvem em JSON (restauração completa), Excel ou prontuário formatado em Word.</p>
+        </div>
 
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="farolBackupJSON()" class="px-4 py-2.5 bg-navy text-white text-xs font-semibold rounded-xl hover:opacity-90">
+            Baixar Backup (.json)
+          </button>
+
+          <label class="px-4 py-2.5 bg-slate-100 text-navy border border-line text-xs font-semibold rounded-xl text-center cursor-pointer hover:bg-slate-200">
+            Restaurar Backup (.json)
+            <input type="file" accept=".json,application/json" onchange="farolRestoreJSON(this)" class="hidden" />
+          </label>
+
+          <button type="button" onclick="farolExportExcel()" class="px-4 py-2.5 text-white text-xs font-semibold rounded-xl hover:opacity-90" style="background-color:#047857;">
+            Exportar Planilha (.xlsx)
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-line flex flex-col sm:flex-row gap-2.5 sm:items-center">
+          <select id="farol-docx-patient" onfocus="farolLoadPatientSelect()" class="w-full sm:flex-1 min-w-0 px-3 py-2 text-xs rounded-xl border border-line bg-white text-navy">
+            <option value="">Carregando pacientes...</option>
+          </select>
+          <button type="button" onclick="farolExportDocx()" class="shrink-0 px-4 py-2 text-white text-xs font-semibold rounded-xl hover:opacity-90" style="background-color:#801643;">
+            Exportar Prontuário (.docx)
+          </button>
+        </div>
+
+        <p id="farol-export-status" class="text-xs text-muted hidden"></p>
+      </div>
           <button onclick="logoutPsychologist()" class="px-5 py-2.5 bg-danger text-white text-xs font-semibold rounded-xl">Sair da Conta</button>
         </div>
       `;
@@ -3019,16 +3020,77 @@ service cloud.firestore {
     return value;
   }
 
-  function toReadableText(v) {
-    if (v === null || v === undefined || v === "") return "-";
+  function isEmpty(v) {
+    return v === null || v === undefined || String(v).trim() === "" || String(v).trim() === "-";
+  }
+
+  function cleanText(v, fallback = "Não informado") {
+    if (isEmpty(v)) return fallback;
     if (typeof v === "boolean") return v ? "Sim" : "Não";
     if (Array.isArray(v)) {
-      return v.map(item => typeof item === "object" ? Object.values(item).filter(Boolean).join(" | ") : String(item)).join("; ");
+      const list = v.map(x => cleanText(x, "")).filter(Boolean);
+      return list.length ? list.join(", ") : fallback;
     }
-    if (typeof v === "object") {
-      return Object.entries(v).map(([k, val]) => `${k}: ${toReadableText(val)}`).join(" | ");
+    return String(v).trim();
+  }
+
+  function formatDateBR(val, withTime = true) {
+    if (isEmpty(val)) return "Não informada";
+    const str = String(val).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      const [y, m, d] = str.split("-");
+      return `${d}/${m}/${y}`;
     }
-    return String(v);
+    const dt = new Date(str);
+    if (Number.isNaN(dt.getTime())) return str;
+    const datePart = dt.toLocaleDateString("pt-BR");
+    if (!withTime) return datePart;
+    const timePart = dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return `${datePart} às ${timePart}`;
+  }
+
+  function formatPhoneBR(val) {
+    if (isEmpty(val)) return "Não informado";
+    const digits = String(val).replace(/\D/g, "");
+    if (digits.length === 11) return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    if (digits.length === 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+    return String(val).trim();
+  }
+
+  function formatMoneyBR(val) {
+    if (isEmpty(val)) return "Não informado";
+    const num = Number(String(val).replace(",", "."));
+    if (Number.isNaN(num)) return String(val);
+    return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+
+  function formatEmotions(em) {
+    if (isEmpty(em)) return "Não informadas";
+    if (typeof em === "string") return em.trim();
+    if (Array.isArray(em)) {
+      const items = em.map(item => {
+        if (typeof item === "string") return item;
+        const nome = item.name || item.emotion || item.label || "";
+        const val = item.intensity ?? item.value ?? item.score;
+        return nome ? (val !== undefined ? `${nome} (${val}%)` : nome) : "";
+      }).filter(Boolean);
+      return items.length ? items.join(", ") : "Não informadas";
+    }
+    if (typeof em === "object") {
+      const items = Object.entries(em)
+        .filter(([, v]) => !isEmpty(v))
+        .map(([k, v]) => `${k} (${v}%)`);
+      return items.length ? items.join(", ") : "Não informadas";
+    }
+    return String(em);
+  }
+
+  function sortByDateAsc(arr) {
+    return [...arr].sort((a, b) => {
+      const ta = a?.date ? new Date(a.date).getTime() : 0;
+      const tb = b?.date ? new Date(b.date).getTime() : 0;
+      return (Number.isNaN(ta) ? 0 : ta) - (Number.isNaN(tb) ? 0 : tb);
+    });
   }
 
   function downloadBlob(blob, filename) {
@@ -3088,18 +3150,6 @@ service cloud.firestore {
 
   function getPatientDisplayName(code, p = {}, c = {}) {
     return c.fullName || c.name || p.name || p.label || p.initials || code;
-  }
-
-  function flattenRow(base, item) {
-    const row = { ...base };
-    if (item && typeof item === "object" && !Array.isArray(item)) {
-      for (const [k, v] of Object.entries(item)) {
-        row[k] = toReadableText(v);
-      }
-    } else {
-      row.Conteudo = toReadableText(item);
-    }
-    return row;
   }
 
   // 1) BACKUP COMPLETO (.json)
@@ -3173,7 +3223,7 @@ service cloud.firestore {
     }
   };
 
-  // 2) EXPORTAR EXCEL (.xlsx)
+  // 2) EXPORTAR EXCEL (.xlsx) — Limpo e em português
   window.farolExportExcel = async function () {
     try {
       if (typeof window.XLSX === "undefined") {
@@ -3187,6 +3237,7 @@ service cloud.firestore {
       const sheetFinanceiro = [];
       const sheetEvolucoes = [];
       const sheetRPDs = [];
+      const sheetPlano = [];
       const sheetSono = [];
 
       for (const code of codes) {
@@ -3194,52 +3245,94 @@ service cloud.firestore {
         const c = clinical[code] || {};
         const nome = getPatientDisplayName(code, p, c);
 
-        const rpds = pickArray(p, ["rpds", "rpd", "rpdList", "thoughts", "records"]);
-        const sonos = pickArray(p, ["sleepLogs", "sleep", "sleepEntries", "sono"]);
-        const evols = pickArray(c, ["evolutions", "sessions", "evolutionHistory", "notesList"]);
+        const evols = sortByDateAsc(pickArray(c, ["evolutions", "sessions", "evolutionHistory", "notesList"]));
+        const rpds = sortByDateAsc(pickArray(p, ["rpds", "rpd", "rpdList", "thoughts", "records"]));
+        const plano = pickArray(p, ["actionPlan", "tasks", "plano"]);
+        const sonos = sortByDateAsc(pickArray(p, ["sleepLogs", "sleep", "sleepEntries", "sono"]));
         const fins = pickArray(c, ["payments", "transactions", "financial", "billingHistory", "lancamentos"]);
 
         sheetPacientes.push({
-          Codigo: code,
-          Paciente: nome,
-          Telefone_WhatsApp: c.phone || c.whatsapp || p.phone || "-",
-          Modalidade: c.modality || c.attendanceType || "-",
-          Plano: c.planType || c.billingType || "-",
-          Valor_Sessao: c.sessionValue ?? c.price ?? "-",
-          Pacote_Sessoes: c.packageUsed !== undefined ? `${c.packageUsed}/${c.packageTotal || c.packageSize || 4}` : "-",
-          Qtd_RPDs: rpds.length,
-          Qtd_Sono: sonos.length,
-          Qtd_Evolucoes: evols.length
+          "Código": code,
+          "Paciente": nome,
+          "WhatsApp": formatPhoneBR(c.phone || c.whatsapp || p.phone),
+          "Contato de Emergência": cleanText(c.emergencyContact),
+          "Modalidade": cleanText(c.modality),
+          "Plano": cleanText(c.planType),
+          "Valor": formatMoneyBR(c.sessionValue),
+          "Pacote": !isEmpty(c.packageTotal) ? `${c.packageUsed ?? 0} de ${c.packageTotal}` : "Avulso",
+          "Pagamento": cleanText(c.paymentStatus),
+          "Contrato Assinado": c.contractSigned ? "Sim" : "Não",
+          "Evoluções": evols.length,
+          "RPDs": rpds.length,
+          "Tarefas": plano.length
         });
 
         if (fins.length) {
-          fins.forEach(f => sheetFinanceiro.push(flattenRow({ Codigo: code, Paciente: nome }, f)));
+          fins.forEach(f => sheetFinanceiro.push({
+            "Código": code,
+            "Paciente": nome,
+            "Data": formatDateBR(f.date, false),
+            "Descrição": cleanText(f.description || f.planType || c.planType),
+            "Valor": formatMoneyBR(f.amount ?? f.value ?? c.sessionValue),
+            "Status": cleanText(f.status || c.paymentStatus),
+            "Receita Saúde": f.receitaSaude ? "Sim" : "Não"
+          }));
         } else {
           sheetFinanceiro.push({
-            Codigo: code,
-            Paciente: nome,
-            Plano: c.planType || c.billingType || "-",
-            Valor_Referencia: c.sessionValue ?? c.price ?? "-",
-            Status_Pagamento: c.paymentStatus || "-",
-            Receita_Saude: c.receitaSaude !== undefined ? (c.receitaSaude ? "Sim" : "Não") : "-"
+            "Código": code,
+            "Paciente": nome,
+            "Plano": cleanText(c.planType),
+            "Valor": formatMoneyBR(c.sessionValue),
+            "Pacote": !isEmpty(c.packageTotal) ? `${c.packageUsed ?? 0} de ${c.packageTotal}` : "Avulso",
+            "Status Pagamento": cleanText(c.paymentStatus),
+            "Receita Saúde": c.receitaSaude ? "Sim" : "Não"
           });
         }
 
-        if (evols.length) {
-          evols.forEach(ev => sheetEvolucoes.push(flattenRow({ Codigo: code, Paciente: nome }, ev)));
-        }
-        if (c.privateNotes || c.notes || c.anamnesis) {
-          sheetEvolucoes.push({
-            Codigo: code,
-            Paciente: nome,
-            Tipo: "Ficha / Notas Privadas",
-            Anamnese: toReadableText(c.anamnesis),
-            Notas_Privadas: toReadableText(c.privateNotes || c.notes)
-          });
-        }
+        evols.forEach((ev, idx) => sheetEvolucoes.push({
+          "Código": code,
+          "Paciente": nome,
+          "Sessão": idx + 1,
+          "Data e Hora": formatDateBR(ev.date, true),
+          "Relato do Atendido": cleanText(ev.relato),
+          "Observação Clínica": cleanText(ev.observacao),
+          "Intervenção (TCC)": cleanText(ev.intervencao),
+          "Próximos Passos": cleanText(ev.proximosPassos)
+        }));
 
-        rpds.forEach(r => sheetRPDs.push(flattenRow({ Codigo: code, Paciente: nome }, r)));
-        sonos.forEach(s => sheetSono.push(flattenRow({ Codigo: code, Paciente: nome }, s)));
+        rpds.forEach((r, idx) => sheetRPDs.push({
+          "Código": code,
+          "Paciente": nome,
+          "Registro": idx + 1,
+          "Data e Hora": formatDateBR(r.date, true),
+          "Situação": cleanText(r.situation),
+          "Emoções Iniciais": formatEmotions(r.emotions),
+          "Pensamento Automático": cleanText(r.thought),
+          "Crença (%)": !isEmpty(r.belief) ? `${r.belief}%` : "Não informada",
+          "Distorções Cognitivas": cleanText(r.distortions),
+          "Evidências": cleanText(r.evidence),
+          "Conselho a um Amigo": cleanText(r.friendAdvice),
+          "Pensamento Alternativo": cleanText(r.alternative),
+          "Reavaliação Emocional": formatEmotions(r.reEmotions)
+        }));
+
+        plano.forEach(t => sheetPlano.push({
+          "Código": code,
+          "Paciente": nome,
+          "Tarefa": cleanText(t.title || t.text),
+          "Status": t.done ? "Concluída" : "Pendente"
+        }));
+
+        sonos.forEach(s => sheetSono.push({
+          "Código": code,
+          "Paciente": nome,
+          "Data": formatDateBR(s.date, false),
+          "Dormiu às": cleanText(s.bedTime || s.sleepTime),
+          "Acordou às": cleanText(s.wakeTime),
+          "Duração (h)": cleanText(s.hours || s.duration),
+          "Qualidade": cleanText(s.quality),
+          "Observações": cleanText(s.notes)
+        }));
       }
 
       const wb = window.XLSX.utils.book_new();
@@ -3253,6 +3346,7 @@ service cloud.firestore {
       addSheet(sheetFinanceiro, "Financeiro");
       addSheet(sheetEvolucoes, "Evolucoes");
       addSheet(sheetRPDs, "RPDs");
+      addSheet(sheetPlano, "Plano_de_Acao");
       addSheet(sheetSono, "Diario_Sono");
 
       window.XLSX.writeFile(wb, `farol-consultorio-${todayStamp()}.xlsx`);
@@ -3288,10 +3382,10 @@ service cloud.firestore {
     }
   };
 
-  // 3) EXPORTAR PRONTUÁRIO EM WORD (.docx)
+  // 3) EXPORTAR PRONTUÁRIO EM WORD (.docx) — Limpo, estruturado e padrão CFP
   window.farolExportDocx = async function () {
     try {
-      setStatus("Gerando prontuário em Word (.docx)...");
+      setStatus("Gerando prontuário formatado em Word (.docx)...");
       const { patients, clinical } = await fetchAllCollections();
       const allCodes = Array.from(new Set([...Object.keys(patients), ...Object.keys(clinical)])).sort();
       const selected = document.getElementById("farol-docx-patient")?.value || "__ALL__";
@@ -3302,114 +3396,257 @@ service cloud.firestore {
       const D = window.docx;
       if (!D) throw new Error("Biblioteca do Word ainda carregando. Tente novamente em 3 segundos.");
 
+      const FONT = "Calibri";
+      const NAVY = "132B4F";
+      const WINE = "801643";
+      const TEXT = "222222";
+      const MUTED = "555555";
+      const BORDER = { color: "CBD5E1", size: 4, style: D.BorderStyle.SINGLE };
+      const CELL_BORDERS = { top: BORDER, bottom: BORDER, left: BORDER, right: BORDER };
+
       const children = [
         new D.Paragraph({
           alignment: D.AlignmentType.CENTER,
-          spacing: { after: 80 },
-          children: [new D.TextRun({ text: "PRONTUÁRIO E REGISTRO CLÍNICO — FAROL", bold: true, size: 30, color: "132B4F" })]
+          spacing: { after: 60 },
+          children: [new D.TextRun({ text: "PRONTUÁRIO PSICOLÓGICO — FAROL", bold: true, size: 30, color: NAVY, font: FONT })]
         }),
         new D.Paragraph({
           alignment: D.AlignmentType.CENTER,
-          spacing: { after: 240 },
-          children: [new D.TextRun({ text: `${PROF_INFO.name} • ${PROF_INFO.role} • ${PROF_INFO.crp} • ${PROF_INFO.city}`, size: 20, color: "801643" })]
+          spacing: { after: 120 },
+          children: [new D.TextRun({ text: `${PROF_INFO.name} • ${PROF_INFO.role} • ${PROF_INFO.crp} • ${PROF_INFO.city}`, size: 20, color: WINE, font: FONT })]
         }),
         new D.Paragraph({
           alignment: D.AlignmentType.RIGHT,
-          spacing: { after: 240 },
-          children: [new D.TextRun({ text: `Emitido em: ${new Date().toLocaleString("pt-BR")}`, italics: true, size: 18, color: "666666" })]
+          spacing: { after: 220 },
+          border: { bottom: { color: NAVY, space: 6, style: D.BorderStyle.SINGLE, size: 8 } },
+          children: [new D.TextRun({ text: `Emitido em: ${new Date().toLocaleDateString("pt-BR")} às ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`, italics: true, size: 18, color: MUTED, font: FONT })]
         })
       ];
 
-      const addHeading = (title) => children.push(new D.Paragraph({
+      const addSectionTitle = (title) => children.push(new D.Paragraph({
         spacing: { before: 240, after: 100 },
-        border: { bottom: { color: "132B4F", space: 4, style: D.BorderStyle.SINGLE, size: 6 } },
-        children: [new D.TextRun({ text: title, bold: true, size: 24, color: "132B4F" })]
+        border: { bottom: { color: NAVY, space: 4, style: D.BorderStyle.SINGLE, size: 6 } },
+        children: [new D.TextRun({ text: title, bold: true, size: 22, color: NAVY, font: FONT })]
       }));
 
-      const addSubHeading = (title) => children.push(new D.Paragraph({
-        spacing: { before: 160, after: 60 },
-        children: [new D.TextRun({ text: title, bold: true, size: 21, color: "801643" })]
+      const addItemBanner = (title) => children.push(new D.Paragraph({
+        spacing: { before: 160, after: 80 },
+        shading: { fill: "F1F5F9" },
+        children: [new D.TextRun({ text: `  ${title}`, bold: true, size: 20, color: WINE, font: FONT })]
       }));
 
-      const addField = (label, value) => children.push(new D.Paragraph({
-        spacing: { after: 60 },
+      const addLabelValue = (label, value) => children.push(new D.Paragraph({
+        spacing: { after: 70, line: 276 },
         children: [
-          new D.TextRun({ text: `${label}: `, bold: true, size: 20 }),
-          new D.TextRun({ text: toReadableText(value), size: 20 })
+          new D.TextRun({ text: `${label}: `, bold: true, size: 20, color: NAVY, font: FONT }),
+          new D.TextRun({ text: value, size: 20, color: TEXT, font: FONT })
         ]
       }));
 
-      for (const code of targetCodes) {
+      const addMutedNote = (text) => children.push(new D.Paragraph({
+        spacing: { after: 100 },
+        children: [new D.TextRun({ text, italics: true, size: 19, color: MUTED, font: FONT })]
+      }));
+
+      const addInfoTable = (rows) => children.push(new D.Table({
+        width: { size: 100, type: D.WidthType.PERCENTAGE },
+        rows: rows.map(([label, val], idx) => new D.TableRow({
+          children: [
+            new D.TableCell({
+              width: { size: 34, type: D.WidthType.PERCENTAGE },
+              borders: CELL_BORDERS,
+              shading: { fill: idx % 2 === 0 ? "F1F5F9" : "FFFFFF" },
+              margins: { top: 80, bottom: 80, left: 120, right: 120 },
+              children: [new D.Paragraph({
+                spacing: { before: 0, after: 0 },
+                children: [new D.TextRun({ text: label, bold: true, size: 19, color: NAVY, font: FONT })]
+              })]
+            }),
+            new D.TableCell({
+              width: { size: 66, type: D.WidthType.PERCENTAGE },
+              borders: CELL_BORDERS,
+              shading: { fill: idx % 2 === 0 ? "F8FAFC" : "FFFFFF" },
+              margins: { top: 80, bottom: 80, left: 120, right: 120 },
+              children: [new D.Paragraph({
+                spacing: { before: 0, after: 0 },
+                children: [new D.TextRun({ text: val, size: 19, color: TEXT, font: FONT })]
+              })]
+            })
+          ]
+        }))
+      }));
+
+      targetCodes.forEach((code, pIndex) => {
         const p = patients[code] || {};
         const c = clinical[code] || {};
         const nome = getPatientDisplayName(code, p, c);
 
-        addHeading(`PACIENTE: ${nome} (Código: ${code})`);
+        children.push(new D.Paragraph({
+          pageBreakBefore: pIndex > 0,
+          spacing: { before: 120, after: 140 },
+          shading: { fill: NAVY },
+          children: [
+            new D.TextRun({ text: `  PACIENTE: ${nome.toUpperCase()}`, bold: true, size: 22, color: "FFFFFF", font: FONT }),
+            new D.TextRun({ text: `   (Código: ${code})`, size: 19, color: "E2E8F0", font: FONT })
+          ]
+        }));
 
-        // Dados cadastrais e anamnese (campos simples)
-        const skipKeys = new Set(["pin", "modules", "rpds", "rpd", "rpdList", "sleepLogs", "sleep", "sleepEntries", "copingCards", "tasks", "actionPlan", "evolutions", "sessions", "payments", "transactions", "financial"]);
-        addSubHeading("1. Identificação, Enquadre e Anamnese");
-        let hasClinicalField = false;
-        for (const [k, v] of Object.entries(c)) {
-          if (skipKeys.has(k) || Array.isArray(v)) continue;
-          addField(k, v);
-          hasClinicalField = true;
+        // 1. IDENTIFICAÇÃO E ENQUADRE
+        addSectionTitle("1. IDENTIFICAÇÃO E ENQUADRE TERAPÊUTICO");
+        const proxSessao = !isEmpty(c.nextSessionDate)
+          ? `${formatDateBR(c.nextSessionDate, false)}${!isEmpty(c.nextSessionTime) ? ` às ${c.nextSessionTime}` : ""}`
+          : "A definir";
+        const planoResumo = !isEmpty(c.packageTotal)
+          ? `${cleanText(c.planType)} — ${formatMoneyBR(c.sessionValue)} (${c.packageUsed ?? 0} de ${c.packageTotal} sessões realizadas)`
+          : `${cleanText(c.planType)} — ${formatMoneyBR(c.sessionValue)}`;
+
+        addInfoTable([
+          ["Nome Completo", nome],
+          ["Código de Acesso (Farol)", code],
+          ["Telefone / WhatsApp", formatPhoneBR(c.phone || c.whatsapp || p.phone)],
+          ["Contato de Emergência", cleanText(c.emergencyContact)],
+          ["Modalidade de Atendimento", cleanText(c.modality)],
+          ["Plano e Honorários", planoResumo],
+          ["Situação do Pagamento", cleanText(c.paymentStatus)],
+          ["Contrato Terapêutico Assinado", c.contractSigned ? "Sim" : "Não"],
+          ["Próxima Sessão Agendada", proxSessao]
+        ]);
+
+        // 2. ANAMNESE E FORMULAÇÃO DE CASO
+        addSectionTitle("2. ANAMNESE E FORMULAÇÃO DE CASO (TCC)");
+        const anam = (c.anamnesis && typeof c.anamnesis === "object") ? c.anamnesis : {};
+        const anamFields = [
+          ["Queixa Principal", anam.chiefComplaint],
+          ["Resumo Clínico", anam.summary],
+          ["Hipóteses Cognitivas (TCC)", anam.cbtHypotheses],
+          ["Objetivos Terapêuticos", anam.goals],
+          ["Notas Clínicas Privadas", c.privateNotes]
+        ].filter(([, val]) => !isEmpty(val));
+
+        if (!anamFields.length) {
+          addMutedNote("Campos de anamnese e formulação clínica ainda não preenchidos.");
+        } else {
+          anamFields.forEach(([label, val]) => addLabelValue(label, cleanText(val)));
         }
-        if (!hasClinicalField) addField("Observação", "Sem campos de ficha clínica preenchidos.");
 
-        // Evoluções
-        const evols = pickArray(c, ["evolutions", "sessions", "evolutionHistory", "notesList"]);
-        addSubHeading(`2. Evoluções Clínicas (${evols.length})`);
+        // 3. EVOLUÇÕES CLÍNICAS (4 BLOCOS CFP)
+        const evols = sortByDateAsc(pickArray(c, ["evolutions", "sessions", "evolutionHistory", "notesList"]));
+        addSectionTitle(`3. EVOLUÇÕES CLÍNICAS (${evols.length})`);
         if (!evols.length) {
-          addField("Registros", "Nenhuma evolução registrada.");
+          addMutedNote("Nenhuma evolução clínica registrada até o momento.");
         } else {
           evols.forEach((ev, idx) => {
-            children.push(new D.Paragraph({
-              spacing: { before: 100, after: 40 },
-              children: [new D.TextRun({ text: `Sessão / Evolução #${idx + 1}`, bold: true, size: 20, color: "132B4F" })]
-            }));
-            for (const [k, v] of Object.entries(ev || {})) addField(`  ${k}`, v);
+            addItemBanner(`Sessão #${idx + 1} — ${formatDateBR(ev.date, true)}`);
+            addLabelValue("Relato do Atendido", cleanText(ev.relato));
+            addLabelValue("Observação Clínica", cleanText(ev.observacao));
+            addLabelValue("Intervenção Realizada (TCC)", cleanText(ev.intervencao));
+            addLabelValue("Próximos Passos / Combinados", cleanText(ev.proximosPassos));
           });
         }
 
-        // RPDs
-        const rpds = pickArray(p, ["rpds", "rpd", "rpdList", "thoughts", "records"]);
-        addSubHeading(`3. Registros de Pensamento Disfuncional — RPD (${rpds.length})`);
+        // 4. REGISTROS DE PENSAMENTO DISFUNCIONAL (RPD)
+        const rpds = sortByDateAsc(pickArray(p, ["rpds", "rpd", "rpdList", "thoughts", "records"]));
+        addSectionTitle(`4. REGISTROS DE PENSAMENTO DISFUNCIONAL — RPD (${rpds.length})`);
         if (!rpds.length) {
-          addField("Registros", "Nenhum RPD registrado.");
+          addMutedNote("Nenhum RPD registrado pelo paciente até o momento.");
         } else {
           rpds.forEach((r, idx) => {
-            children.push(new D.Paragraph({
-              spacing: { before: 100, after: 40 },
-              children: [new D.TextRun({ text: `RPD #${idx + 1}`, bold: true, size: 20, color: "132B4F" })]
-            }));
-            for (const [k, v] of Object.entries(r || {})) addField(`  ${k}`, v);
+            addItemBanner(`RPD #${idx + 1} — ${formatDateBR(r.date, true)}`);
+            addLabelValue("Situação", cleanText(r.situation));
+            addLabelValue("Emoções Iniciais", formatEmotions(r.emotions));
+            const crenca = !isEmpty(r.belief) ? ` (Nível de crença: ${r.belief}%)` : "";
+            addLabelValue("Pensamento Automático", `${cleanText(r.thought)}${crenca}`);
+            if (!isEmpty(r.distortions)) addLabelValue("Distorções Cognitivas", cleanText(r.distortions));
+            if (!isEmpty(r.evidence)) addLabelValue("Evidências Avaliadas", cleanText(r.evidence));
+            if (!isEmpty(r.friendAdvice)) addLabelValue("O que diria a um amigo", cleanText(r.friendAdvice));
+            if (!isEmpty(r.alternative)) addLabelValue("Pensamento Alternativo", cleanText(r.alternative));
+            if (!isEmpty(r.reEmotions)) addLabelValue("Reavaliação Emocional", formatEmotions(r.reEmotions));
           });
         }
 
-        // Sono, Cartões e Plano de Ação
-        const sonos = pickArray(p, ["sleepLogs", "sleep", "sleepEntries", "sono"]);
-        const cartoes = pickArray(p, ["copingCards", "cards", "cartoes"]);
+        // 5. PLANO DE AÇÃO SEMANAL
         const plano = pickArray(p, ["actionPlan", "tasks", "plano"]);
-        addSubHeading(`4. Diário de Sono (${sonos.length}), Cartões (${cartoes.length}) e Plano de Ação (${plano.length})`);
-        sonos.forEach((s, i) => addField(`Sono #${i + 1}`, s));
-        cartoes.forEach((k, i) => addField(`Cartão #${i + 1}`, k));
-        plano.forEach((t, i) => addField(`Tarefa #${i + 1}`, t));
-      }
+        addSectionTitle(`5. PLANO DE AÇÃO SEMANAL (${plano.length})`);
+        if (!plano.length) {
+          addMutedNote("Nenhuma tarefa cadastrada no plano de ação.");
+        } else {
+          plano.forEach(t => {
+            const concluida = Boolean(t.done);
+            children.push(new D.Paragraph({
+              spacing: { after: 60 },
+              children: [
+                new D.TextRun({ text: concluida ? "☑ " : "☐ ", bold: true, size: 20, color: concluida ? "047857" : WINE, font: FONT }),
+                new D.TextRun({ text: cleanText(t.title || t.text), size: 20, color: TEXT, font: FONT }),
+                new D.TextRun({ text: concluida ? "  (Concluída)" : "  (Pendente)", italics: true, size: 18, color: MUTED, font: FONT })
+              ]
+            }));
+          });
+        }
 
+        // 6. DIÁRIO DE SONO E CARTÕES DE ENFRENTAMENTO
+        const sonos = sortByDateAsc(pickArray(p, ["sleepLogs", "sleep", "sleepEntries", "sono"]));
+        const cartoes = pickArray(p, ["copingCards", "cards", "cartoes"]);
+        addSectionTitle(`6. DIÁRIO DE SONO (${sonos.length}) E CARTÕES DE ENFRENTAMENTO (${cartoes.length})`);
+
+        if (!sonos.length) {
+          addMutedNote("Diário de Sono: nenhum registro preenchido.");
+        } else {
+          sonos.forEach((s, i) => {
+            const detalhes = [
+              !isEmpty(s.bedTime || s.sleepTime) ? `Dormiu às ${s.bedTime || s.sleepTime}` : "",
+              !isEmpty(s.wakeTime) ? `Acordou às ${s.wakeTime}` : "",
+              !isEmpty(s.hours || s.duration) ? `Total: ${s.hours || s.duration}h` : "",
+              !isEmpty(s.quality) ? `Qualidade: ${s.quality}` : "",
+              !isEmpty(s.notes) ? `Obs.: ${s.notes}` : ""
+            ].filter(Boolean).join(" • ");
+            addLabelValue(`Sono #${i + 1} (${formatDateBR(s.date, false)})`, detalhes || "Registro salvo");
+          });
+        }
+
+        if (!cartoes.length) {
+          addMutedNote("Cartões de Enfrentamento: nenhum cartão cadastrado.");
+        } else {
+          cartoes.forEach((k, i) => {
+            const titulo = cleanText(k.title || k.category, `Cartão #${i + 1}`);
+            const texto = cleanText(k.text || k.content || k.phrase);
+            addLabelValue(titulo, texto);
+          });
+        }
+      });
+
+      // Rodapé ético e assinatura profissional
       children.push(new D.Paragraph({
-        spacing: { before: 300 },
+        spacing: { before: 320, after: 140 },
+        border: { top: { color: "CBD5E1", space: 8, style: D.BorderStyle.SINGLE, size: 4 } },
         children: [new D.TextRun({
-          text: "Documento protegido pelo sigilo profissional (Art. 9º do Código de Ética Profissional do Psicólogo) e pela LGPD (Lei nº 13.709/2018).",
-          italics: true, size: 17, color: "666666"
+          text: "Documento de caráter sigiloso, protegido pelo Art. 9º do Código de Ética Profissional do Psicólogo, pela Resolução CFP nº 01/2009 e pela LGPD (Lei nº 13.709/2018).",
+          italics: true, size: 17, color: MUTED, font: FONT
         })]
       }));
 
-      const wordDoc = new D.Document({ sections: [{ children }] });
+      children.push(new D.Paragraph({
+        alignment: D.AlignmentType.CENTER,
+        spacing: { before: 280 },
+        children: [
+          new D.TextRun({ text: "____________________________________________\n", size: 19, color: MUTED, font: FONT }),
+          new D.TextRun({ text: `${PROF_INFO.name}\n`, bold: true, size: 20, color: NAVY, font: FONT }),
+          new D.TextRun({ text: `${PROF_INFO.role} — ${PROF_INFO.crp}`, size: 18, color: MUTED, font: FONT })
+        ]
+      }));
+
+      const wordDoc = new D.Document({
+        sections: [{
+          properties: {
+            page: { margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 } }
+          },
+          children
+        }]
+      });
+
       const blob = await D.Packer.toBlob(wordDoc);
       const suffix = selected === "__ALL__" ? "todos" : selected;
       downloadBlob(blob, `prontuario-farol-${suffix}-${todayStamp()}.docx`);
-      setStatus(`Prontuário Word (.docx) baixado com sucesso.`);
+      setStatus("Prontuário Word (.docx) formatado baixado com sucesso.");
     } catch (err) {
       setStatus(`Erro ao exportar Word: ${err.message}`, true);
     }
