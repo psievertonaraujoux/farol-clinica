@@ -1809,7 +1809,38 @@ service cloud.firestore {
                 `).join('')}
               </nav>
             </div>
+<div class="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-sm font-bold text-navy">Backup e Exportação de Dados (LGPD / CFP)</h3>
+          <p class="text-xs text-muted mt-1">Salve cópias de segurança fora da nuvem em JSON (restauração completa), Excel ou Word.</p>
+        </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" onclick="farolBackupJSON()" class="px-4 py-2.5 bg-navy text-white text-xs font-semibold rounded-xl hover:opacity-90">
+            Baixar Backup (.json)
+          </button>
+
+          <label class="px-4 py-2.5 bg-slate-100 text-navy border border-line text-xs font-semibold rounded-xl text-center cursor-pointer hover:bg-slate-200">
+            Restaurar Backup (.json)
+            <input type="file" accept=".json,application/json" onchange="farolRestoreJSON(this)" class="hidden" />
+          </label>
+
+          <button type="button" onclick="farolExportExcel()" class="px-4 py-2.5 bg-emerald-700 text-white text-xs font-semibold rounded-xl hover:opacity-90">
+            Exportar Planilha (.xlsx)
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-line flex flex-col sm:flex-row gap-2 sm:items-center">
+          <select id="farol-docx-patient" onfocus="farolLoadPatientSelect()" class="flex-1 px-3 py-2 text-xs rounded-xl border border-line bg-white text-navy">
+            <option value="">Carregando pacientes...</option>
+          </select>
+          <button type="button" onclick="farolExportDocx()" class="px-4 py-2 bg-wine text-white text-xs font-semibold rounded-xl hover:opacity-90" style="background-color:#801643;">
+            Exportar Prontuário (.docx)
+          </button>
+        </div>
+
+        <p id="farol-export-status" class="text-xs text-muted hidden"></p>
+      </div>
             <button onclick="logoutPsychologist()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white">
               <i data-lucide="log-out" class="w-4 h-4"></i> Sair da Conta
             </button>
@@ -2939,5 +2970,457 @@ service cloud.firestore {
     // Initial render
     renderApp();
   </script>
+<!-- Bibliotecas gratuitas para Excel (.xlsx) e Word (.docx) -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const FAROL_CFG = {
+    apiKey: "AIzaSyDEZ0Tq4YOib_xSWorjntoeaBwAItDNIl0",
+    authDomain: "farol-2ae54.firebaseapp.com",
+    projectId: "farol-2ae54",
+    storageBucket: "farol-2ae54.firebasestorage.app",
+    messagingSenderId: "1055752856378",
+    appId: "1:1055752856378:web:20df5d70ff139ab9dbe603"
+  };
+
+  const PROF_INFO = {
+    name: "Everton Araújo da Silva",
+    role: "Psicólogo Clínico",
+    crp: "CRP 20/10822",
+    city: "Boa Vista - RR"
+  };
+
+  function setStatus(msg, isError = false) {
+    const el = document.getElementById("farol-export-status");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden", "text-muted", "text-red-600", "text-emerald-700");
+    el.classList.add(isError ? "text-red-600" : "text-emerald-700");
+  }
+
+  function todayStamp() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function sanitizeData(value) {
+    if (value === null || value === undefined) return "";
+    if (typeof value?.toDate === "function") return value.toDate().toISOString();
+    if (Array.isArray(value)) return value.map(sanitizeData);
+    if (typeof value === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(value)) out[k] = sanitizeData(v);
+      return out;
+    }
+    return value;
+  }
+
+  function toReadableText(v) {
+    if (v === null || v === undefined || v === "") return "-";
+    if (typeof v === "boolean") return v ? "Sim" : "Não";
+    if (Array.isArray(v)) {
+      return v.map(item => typeof item === "object" ? Object.values(item).filter(Boolean).join(" | ") : String(item)).join("; ");
+    }
+    if (typeof v === "object") {
+      return Object.entries(v).map(([k, val]) => `${k}: ${toReadableText(val)}`).join(" | ");
+    }
+    return String(v);
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  async function getDbAndAuth() {
+    if (window.firebase && window.firebase.apps && window.firebase.apps.length) {
+      const compatUser = window.firebase.auth().currentUser;
+      if (!compatUser) throw new Error("Faça login com sua conta do Firebase no Painel do Psicólogo.");
+      return { mode: "compat", db: window.firebase.firestore() };
+    }
+    const app = getApps().length ? getApp() : initializeApp(FAROL_CFG);
+    const auth = getAuth(app);
+    await auth.authStateReady();
+    if (!auth.currentUser) throw new Error("Faça login com sua conta do Firebase no Painel do Psicólogo.");
+    return { mode: "modular", db: getFirestore(app) };
+  }
+
+  async function fetchAllCollections() {
+    const conn = await getDbAndAuth();
+    const patients = {};
+    const clinical = {};
+
+    if (conn.mode === "compat") {
+      const [pSnap, cSnap] = await Promise.all([
+        conn.db.collection("patients").get(),
+        conn.db.collection("clinical").get()
+      ]);
+      pSnap.forEach(d => { patients[d.id] = sanitizeData(d.data()); });
+      cSnap.forEach(d => { clinical[d.id] = sanitizeData(d.data()); });
+    } else {
+      const [pSnap, cSnap] = await Promise.all([
+        getDocs(collection(conn.db, "patients")),
+        getDocs(collection(conn.db, "clinical"))
+      ]);
+      pSnap.forEach(d => { patients[d.id] = sanitizeData(d.data()); });
+      cSnap.forEach(d => { clinical[d.id] = sanitizeData(d.data()); });
+    }
+    return { patients, clinical };
+  }
+
+  function pickArray(obj, keys) {
+    if (!obj) return [];
+    for (const k of keys) {
+      if (Array.isArray(obj[k])) return obj[k];
+    }
+    return [];
+  }
+
+  function getPatientDisplayName(code, p = {}, c = {}) {
+    return c.fullName || c.name || p.name || p.label || p.initials || code;
+  }
+
+  function flattenRow(base, item) {
+    const row = { ...base };
+    if (item && typeof item === "object" && !Array.isArray(item)) {
+      for (const [k, v] of Object.entries(item)) {
+        row[k] = toReadableText(v);
+      }
+    } else {
+      row.Conteudo = toReadableText(item);
+    }
+    return row;
+  }
+
+  // 1) BACKUP COMPLETO (.json)
+  window.farolBackupJSON = async function () {
+    try {
+      setStatus("Gerando backup completo da nuvem...");
+      const data = await fetchAllCollections();
+      const total = new Set([...Object.keys(data.patients), ...Object.keys(data.clinical)]).size;
+      const payload = {
+        app: "Farol",
+        projectId: FAROL_CFG.projectId,
+        profissional: `${PROF_INFO.name} (${PROF_INFO.crp})`,
+        exportedAt: new Date().toISOString(),
+        patients: data.patients,
+        clinical: data.clinical
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      downloadBlob(blob, `farol-backup-${todayStamp()}.json`);
+      setStatus(`Backup .json baixado com sucesso (${total} paciente(s)).`);
+    } catch (err) {
+      setStatus(`Erro no backup: ${err.message}`, true);
+    }
+  };
+
+  // 1B) RESTAURAR BACKUP (.json)
+  window.farolRestoreJSON = async function (inputEl) {
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const pEntries = Object.entries(parsed.patients || {});
+      const cEntries = Object.entries(parsed.clinical || {});
+
+      if (!pEntries.length && !cEntries.length) {
+        throw new Error("Arquivo inválido ou sem registros de pacientes.");
+      }
+
+      const ok = confirm(
+        `Deseja restaurar ${pEntries.length} registro(s) de pacientes e ${cEntries.length} prontuário(s) clínico(s) para o Firebase?\n\nOs registros existentes com o mesmo código serão atualizados.`
+      );
+      if (!ok) {
+        inputEl.value = "";
+        return;
+      }
+
+      setStatus("Restaurando backup no Firebase...");
+      const conn = await getDbAndAuth();
+
+      for (const [code, data] of pEntries) {
+        if (conn.mode === "compat") {
+          await conn.db.collection("patients").doc(code).set(data, { merge: true });
+        } else {
+          await setDoc(doc(conn.db, "patients", code), data, { merge: true });
+        }
+      }
+      for (const [code, data] of cEntries) {
+        if (conn.mode === "compat") {
+          await conn.db.collection("clinical").doc(code).set(data, { merge: true });
+        } else {
+          await setDoc(doc(conn.db, "clinical", code), data, { merge: true });
+        }
+      }
+
+      setStatus("Backup restaurado com sucesso! Atualizando a página...");
+      setTimeout(() => location.reload(), 1200);
+    } catch (err) {
+      setStatus(`Erro ao restaurar: ${err.message}`, true);
+    } finally {
+      inputEl.value = "";
+    }
+  };
+
+  // 2) EXPORTAR EXCEL (.xlsx)
+  window.farolExportExcel = async function () {
+    try {
+      if (typeof window.XLSX === "undefined") {
+        throw new Error("Biblioteca de Excel ainda carregando. Tente novamente em 3 segundos.");
+      }
+      setStatus("Montando planilha Excel (.xlsx)...");
+      const { patients, clinical } = await fetchAllCollections();
+      const codes = Array.from(new Set([...Object.keys(patients), ...Object.keys(clinical)])).sort();
+
+      const sheetPacientes = [];
+      const sheetFinanceiro = [];
+      const sheetEvolucoes = [];
+      const sheetRPDs = [];
+      const sheetSono = [];
+
+      for (const code of codes) {
+        const p = patients[code] || {};
+        const c = clinical[code] || {};
+        const nome = getPatientDisplayName(code, p, c);
+
+        const rpds = pickArray(p, ["rpds", "rpd", "rpdList", "thoughts", "records"]);
+        const sonos = pickArray(p, ["sleepLogs", "sleep", "sleepEntries", "sono"]);
+        const evols = pickArray(c, ["evolutions", "sessions", "evolutionHistory", "notesList"]);
+        const fins = pickArray(c, ["payments", "transactions", "financial", "billingHistory", "lancamentos"]);
+
+        sheetPacientes.push({
+          Codigo: code,
+          Paciente: nome,
+          Telefone_WhatsApp: c.phone || c.whatsapp || p.phone || "-",
+          Modalidade: c.modality || c.attendanceType || "-",
+          Plano: c.planType || c.billingType || "-",
+          Valor_Sessao: c.sessionValue ?? c.price ?? "-",
+          Pacote_Sessoes: c.packageUsed !== undefined ? `${c.packageUsed}/${c.packageTotal || c.packageSize || 4}` : "-",
+          Qtd_RPDs: rpds.length,
+          Qtd_Sono: sonos.length,
+          Qtd_Evolucoes: evols.length
+        });
+
+        if (fins.length) {
+          fins.forEach(f => sheetFinanceiro.push(flattenRow({ Codigo: code, Paciente: nome }, f)));
+        } else {
+          sheetFinanceiro.push({
+            Codigo: code,
+            Paciente: nome,
+            Plano: c.planType || c.billingType || "-",
+            Valor_Referencia: c.sessionValue ?? c.price ?? "-",
+            Status_Pagamento: c.paymentStatus || "-",
+            Receita_Saude: c.receitaSaude !== undefined ? (c.receitaSaude ? "Sim" : "Não") : "-"
+          });
+        }
+
+        if (evols.length) {
+          evols.forEach(ev => sheetEvolucoes.push(flattenRow({ Codigo: code, Paciente: nome }, ev)));
+        }
+        if (c.privateNotes || c.notes || c.anamnesis) {
+          sheetEvolucoes.push({
+            Codigo: code,
+            Paciente: nome,
+            Tipo: "Ficha / Notas Privadas",
+            Anamnese: toReadableText(c.anamnesis),
+            Notas_Privadas: toReadableText(c.privateNotes || c.notes)
+          });
+        }
+
+        rpds.forEach(r => sheetRPDs.push(flattenRow({ Codigo: code, Paciente: nome }, r)));
+        sonos.forEach(s => sheetSono.push(flattenRow({ Codigo: code, Paciente: nome }, s)));
+      }
+
+      const wb = window.XLSX.utils.book_new();
+      const addSheet = (rows, name) => {
+        const safeRows = rows.length ? rows : [{ Aviso: "Nenhum registro encontrado nesta aba." }];
+        const ws = window.XLSX.utils.json_to_sheet(safeRows);
+        window.XLSX.utils.book_append_sheet(wb, ws, name);
+      };
+
+      addSheet(sheetPacientes, "Pacientes");
+      addSheet(sheetFinanceiro, "Financeiro");
+      addSheet(sheetEvolucoes, "Evolucoes");
+      addSheet(sheetRPDs, "RPDs");
+      addSheet(sheetSono, "Diario_Sono");
+
+      window.XLSX.writeFile(wb, `farol-consultorio-${todayStamp()}.xlsx`);
+      setStatus(`Planilha Excel (.xlsx) exportada com ${codes.length} paciente(s).`);
+    } catch (err) {
+      setStatus(`Erro ao exportar Excel: ${err.message}`, true);
+    }
+  };
+
+  // Carrega a lista de pacientes no seletor do Word
+  window.farolLoadPatientSelect = async function (force = false) {
+    const sel = document.getElementById("farol-docx-patient");
+    if (!sel || (sel.dataset.loaded === "1" && !force)) return;
+    try {
+      const { patients, clinical } = await fetchAllCollections();
+      const codes = Array.from(new Set([...Object.keys(patients), ...Object.keys(clinical)])).sort();
+      sel.innerHTML = "";
+
+      const optAll = document.createElement("option");
+      optAll.value = "__ALL__";
+      optAll.textContent = `Todos os pacientes (${codes.length}) — Arquivo único`;
+      sel.appendChild(optAll);
+
+      for (const code of codes) {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = `${code} — ${getPatientDisplayName(code, patients[code], clinical[code])}`;
+        sel.appendChild(opt);
+      }
+      sel.dataset.loaded = "1";
+    } catch {
+      sel.innerHTML = '<option value="__ALL__">Todos os pacientes</option>';
+    }
+  };
+
+  // 3) EXPORTAR PRONTUÁRIO EM WORD (.docx)
+  window.farolExportDocx = async function () {
+    try {
+      setStatus("Gerando prontuário em Word (.docx)...");
+      const { patients, clinical } = await fetchAllCollections();
+      const allCodes = Array.from(new Set([...Object.keys(patients), ...Object.keys(clinical)])).sort();
+      const selected = document.getElementById("farol-docx-patient")?.value || "__ALL__";
+      const targetCodes = selected === "__ALL__" ? allCodes : [selected];
+
+      if (!targetCodes.length) throw new Error("Nenhum paciente encontrado para exportar.");
+
+      const D = window.docx;
+      if (!D) throw new Error("Biblioteca do Word ainda carregando. Tente novamente em 3 segundos.");
+
+      const children = [
+        new D.Paragraph({
+          alignment: D.AlignmentType.CENTER,
+          spacing: { after: 80 },
+          children: [new D.TextRun({ text: "PRONTUÁRIO E REGISTRO CLÍNICO — FAROL", bold: true, size: 30, color: "132B4F" })]
+        }),
+        new D.Paragraph({
+          alignment: D.AlignmentType.CENTER,
+          spacing: { after: 240 },
+          children: [new D.TextRun({ text: `${PROF_INFO.name} • ${PROF_INFO.role} • ${PROF_INFO.crp} • ${PROF_INFO.city}`, size: 20, color: "801643" })]
+        }),
+        new D.Paragraph({
+          alignment: D.AlignmentType.RIGHT,
+          spacing: { after: 240 },
+          children: [new D.TextRun({ text: `Emitido em: ${new Date().toLocaleString("pt-BR")}`, italics: true, size: 18, color: "666666" })]
+        })
+      ];
+
+      const addHeading = (title) => children.push(new D.Paragraph({
+        spacing: { before: 240, after: 100 },
+        border: { bottom: { color: "132B4F", space: 4, style: D.BorderStyle.SINGLE, size: 6 } },
+        children: [new D.TextRun({ text: title, bold: true, size: 24, color: "132B4F" })]
+      }));
+
+      const addSubHeading = (title) => children.push(new D.Paragraph({
+        spacing: { before: 160, after: 60 },
+        children: [new D.TextRun({ text: title, bold: true, size: 21, color: "801643" })]
+      }));
+
+      const addField = (label, value) => children.push(new D.Paragraph({
+        spacing: { after: 60 },
+        children: [
+          new D.TextRun({ text: `${label}: `, bold: true, size: 20 }),
+          new D.TextRun({ text: toReadableText(value), size: 20 })
+        ]
+      }));
+
+      for (const code of targetCodes) {
+        const p = patients[code] || {};
+        const c = clinical[code] || {};
+        const nome = getPatientDisplayName(code, p, c);
+
+        addHeading(`PACIENTE: ${nome} (Código: ${code})`);
+
+        // Dados cadastrais e anamnese (campos simples)
+        const skipKeys = new Set(["pin", "modules", "rpds", "rpd", "rpdList", "sleepLogs", "sleep", "sleepEntries", "copingCards", "tasks", "actionPlan", "evolutions", "sessions", "payments", "transactions", "financial"]);
+        addSubHeading("1. Identificação, Enquadre e Anamnese");
+        let hasClinicalField = false;
+        for (const [k, v] of Object.entries(c)) {
+          if (skipKeys.has(k) || Array.isArray(v)) continue;
+          addField(k, v);
+          hasClinicalField = true;
+        }
+        if (!hasClinicalField) addField("Observação", "Sem campos de ficha clínica preenchidos.");
+
+        // Evoluções
+        const evols = pickArray(c, ["evolutions", "sessions", "evolutionHistory", "notesList"]);
+        addSubHeading(`2. Evoluções Clínicas (${evols.length})`);
+        if (!evols.length) {
+          addField("Registros", "Nenhuma evolução registrada.");
+        } else {
+          evols.forEach((ev, idx) => {
+            children.push(new D.Paragraph({
+              spacing: { before: 100, after: 40 },
+              children: [new D.TextRun({ text: `Sessão / Evolução #${idx + 1}`, bold: true, size: 20, color: "132B4F" })]
+            }));
+            for (const [k, v] of Object.entries(ev || {})) addField(`  ${k}`, v);
+          });
+        }
+
+        // RPDs
+        const rpds = pickArray(p, ["rpds", "rpd", "rpdList", "thoughts", "records"]);
+        addSubHeading(`3. Registros de Pensamento Disfuncional — RPD (${rpds.length})`);
+        if (!rpds.length) {
+          addField("Registros", "Nenhum RPD registrado.");
+        } else {
+          rpds.forEach((r, idx) => {
+            children.push(new D.Paragraph({
+              spacing: { before: 100, after: 40 },
+              children: [new D.TextRun({ text: `RPD #${idx + 1}`, bold: true, size: 20, color: "132B4F" })]
+            }));
+            for (const [k, v] of Object.entries(r || {})) addField(`  ${k}`, v);
+          });
+        }
+
+        // Sono, Cartões e Plano de Ação
+        const sonos = pickArray(p, ["sleepLogs", "sleep", "sleepEntries", "sono"]);
+        const cartoes = pickArray(p, ["copingCards", "cards", "cartoes"]);
+        const plano = pickArray(p, ["actionPlan", "tasks", "plano"]);
+        addSubHeading(`4. Diário de Sono (${sonos.length}), Cartões (${cartoes.length}) e Plano de Ação (${plano.length})`);
+        sonos.forEach((s, i) => addField(`Sono #${i + 1}`, s));
+        cartoes.forEach((k, i) => addField(`Cartão #${i + 1}`, k));
+        plano.forEach((t, i) => addField(`Tarefa #${i + 1}`, t));
+      }
+
+      children.push(new D.Paragraph({
+        spacing: { before: 300 },
+        children: [new D.TextRun({
+          text: "Documento protegido pelo sigilo profissional (Art. 9º do Código de Ética Profissional do Psicólogo) e pela LGPD (Lei nº 13.709/2018).",
+          italics: true, size: 17, color: "666666"
+        })]
+      }));
+
+      const wordDoc = new D.Document({ sections: [{ children }] });
+      const blob = await D.Packer.toBlob(wordDoc);
+      const suffix = selected === "__ALL__" ? "todos" : selected;
+      downloadBlob(blob, `prontuario-farol-${suffix}-${todayStamp()}.docx`);
+      setStatus(`Prontuário Word (.docx) baixado com sucesso.`);
+    } catch (err) {
+      setStatus(`Erro ao exportar Word: ${err.message}`, true);
+    }
+  };
+
+  // Preenche automaticamente a lista de pacientes sempre que a aba Configurações abrir
+  const observer = new MutationObserver(() => {
+    const sel = document.getElementById("farol-docx-patient");
+    if (sel && sel.dataset.loaded !== "1") window.farolLoadPatientSelect();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+</script>
 </body>
 </html>
